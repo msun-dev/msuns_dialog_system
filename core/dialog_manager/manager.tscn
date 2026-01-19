@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://cpkcwijyokk5b"]
+
+[ext_resource type="Script" uid="uid://d2wlc44lpltbd" path="res://addons/mds/core/dialog_manager/manager.gd" id="1_jrxym"]
+[ext_resource type="Script" uid="uid://kf18xbpbwufn" path="res://addons/mds/core/dialog_manager/signal_bus.gd" id="1_wx838"]
+
+[node name="DialogManager" type="Node"]
+script = ExtResource("1_jrxym")
+file_dialogs = "res://addons/mds/examples/1/dialogs_data/dialogs.json"
+file_chars = "res://addons/mds/examples/1/dialogs_data/characters.json"
+
+[node name="SignalBus" type="Node" parent="."]
+script = ExtResource("1_wx838")
