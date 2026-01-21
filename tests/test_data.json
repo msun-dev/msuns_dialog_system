@@ -1,0 +1,29 @@
+{
+	"characters": [
+		{
+			"alias": "Barney",
+			"emotions": [
+				{
+					"alias": "Happy",
+					"font": "path_font",
+					"image": "path_image",
+					"speed": 0.1,
+					"voice": "path_voice"
+				}
+			]
+		}
+	],
+	"dialogs": [
+		{
+			"alias": "New Arrival",
+			"sentences": [
+				{
+					"char_alias": "Barney",
+					"emotion": "Happy",
+					"text": "What's poppin' gamer"
+				}
+			]
+		}
+	],
+	"filename": "new_dialog_data"
+}

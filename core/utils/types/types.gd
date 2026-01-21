@@ -46,6 +46,9 @@ class MDSData:
 		}
 		return dict
 
+	func print_data() -> void:
+		print(JSON.stringify(self.to_dict(), "\t"))
+
 #endregion
 
 #region CHARACTERS
@@ -231,6 +234,7 @@ class Sentence:
 	func to_dict() -> Dictionary:
 		var dict: Dictionary = {
 			"char_alias": char_alias,
+			"emotion_alias": emotion_alias,
 			"text": text
 		}
 		return dict

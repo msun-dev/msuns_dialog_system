@@ -1,4 +1,4 @@
-class_name MDSGenerator extends Node
+class_name MDSGenerator
 
 var mdsdata: MDSTypes.MDSData
 
@@ -6,10 +6,7 @@ var mdsdata: MDSTypes.MDSData
 
 func _init() -> void:
 	mdsdata = MDSTypes.MDSData.new()
-
-func _ready() -> void:
 	# TODO: Signals connection or other shit
-	pass
 
 #region CLASSES_GENERATION
 
@@ -55,14 +52,17 @@ func update_sentence(sentence: MDSTypes.Sentence, char_alias: String, emotion: S
 func clear_data() -> void:
 	mdsdata = MDSTypes.MDSData.new() 
 
-func save_data(initial_path: String = "", prettify: bool = false) -> void:
-	var full_path: String = initial_path + mdsdata.get_filename()
-	var file: FileAccess = FileAccess.open("./file.json", FileAccess.WRITE)
-	var string_mdsdata: String = JSON.stringify(mdsdata.to_dict(), "\t")
-	file.store_string(String(string_mdsdata))
-
 func print_data() -> void:
 	var mdsdata_string: String = JSON.stringify(mdsdata.to_dict(), "\t", false)
 	print(mdsdata_string)
+
+func save_data(initial_path: String = "", prettify: bool = false) -> String:
+	# TODO: Check if file exists: true ->  append (n) thingy
+	# TODO: Filepath check before append 
+	var full_path: String = initial_path + mdsdata.get_filename()
+	var file: FileAccess = FileAccess.open(full_path, FileAccess.WRITE)
+	var string_mdsdata: String = JSON.stringify(mdsdata.to_dict(), "\t")
+	file.store_string(String(string_mdsdata))
+	return full_path
 
 #endregion
