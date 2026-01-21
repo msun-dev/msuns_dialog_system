@@ -17,23 +17,32 @@ class MDSData:
 		self.characters = Characters.new()
 		self.dialogs = Dialogs.new()
 	
+	#region SETTERS
+	
 	func set_filename(name: String) -> void:
 		self.filename = name
-		
+	
+	#endregion 
+	
+	#region GETTERS
+	
 	func get_filename() -> String:
 		return (self.filename + ".json")
 		
 	func get_characters() -> Characters:
 		return self.characters
+		
+	func get_dialogs() -> Dialogs:
+		return self.dialogs
 	
-	func get_character(character_alias: String) -> Character:
-		return self.characters.get_character_by_alias(character_alias)
+	#endregion
 	
 	func to_dict() -> Dictionary:
+		# TODO: to_dict > _to_String?
 		var dict: Dictionary = {
-			"filename": filename,
-			"characters": characters.to_array(),
-			"dialogs":    dialogs.to_array()
+			"filename"  : self.filename,
+			"characters": self.characters.to_array(),
+			"dialogs"   : self.dialogs.to_array()
 		}
 		return dict
 
@@ -44,8 +53,10 @@ class MDSData:
 class Characters:
 	var characters: Array[Character]
 
-	func add_character(c: Character) -> void:
-		characters.append(c)
+	func create_character(alias: String) -> Character:
+		var character := Character.new(alias)
+		self.characters.append(character)
+		return character
 	
 	func get_character_by_alias(alias: String) -> Character:
 		var i: int = 0
@@ -78,6 +89,11 @@ class Character:
 	func _init(a: String) -> void:
 		alias    = a
 		emotions = []
+		
+	func create_emotion() -> MDSTypes.Emotion:
+		var emotion := MDSTypes.Emotion.new()
+		emotions.append(emotion)
+		return emotion
 
 	func add_emotion(e: Emotion) -> void:
 		emotions.append(e)
@@ -102,12 +118,19 @@ class Emotion:
 	var image: String
 	var font : String
 	
-	func _init(a: String, s: float, f: String, v: String = "", i: String = "") -> void:
-		alias = a
-		voice = v
-		speed = s
-		image = i
-		font  = f
+	func _init(_alias: String = "New Emotion",
+			   _voice: String = "voice_path",
+			   _speed: float = 0.5,
+			   _image: String = "image_path",
+			   _font: String = "font_path") -> void:
+		update(_alias, _voice, _speed, _image, _font)
+
+	func update(_alias: String, _voice: String, _speed: float, _image: String, _font: String) -> void:
+		alias = _alias
+		voice = _voice
+		speed = _speed
+		image = _image
+		font = _font
 
 	func to_dict() -> Dictionary:
 		var dict: Dictionary = {
@@ -126,20 +149,26 @@ class Emotion:
 class Dialogs:
 	var dialogs: Array[Dialog]
 	
-	func add_dialog(dialog: Dialog) -> void:
+	func get_dialog_by_alias() -> Dialog:
+		# TODO: Implement
+		push_error("You should not use this method. Yet!")
+		var dialog = MDSTypes.Dialog.new()
+		return dialog
+	
+	func get_dailog_by_id() -> Dialog:
+		# TODO: Implement
+		push_error("You should not use this method. Yet!")
+		var dialog = MDSTypes.Dialog.new()
+		return dialog
+	
+	func get_available_id() -> int:
+		var id: int = 0;
+		return id
+	
+	func create_dialog(alias: String) -> Dialog:
+		var dialog := Dialog.new(-1, alias)
 		dialogs.append(dialog)
-	
-	func get_latest_id() -> int:
-		# TODO: Fix
-		return dialogs.size()
-	
-	func get_dialog_by_id() -> void:
-		# TODO: Implement
-		pass
-	
-	func get_dialog_by_alias() -> void:
-		# TODO: Implement
-		pass
+		return dialog
 	
 	func to_dict() -> Dictionary:
 		var dialog_dicts: Array[Dictionary]
@@ -157,24 +186,25 @@ class Dialogs:
 		return dialog_dicts
 
 class Dialog:
-	var id       : int
+	var id		 : int
 	var alias	 : String
 	var sentences: Array[Sentence]
 	
-	func _init(_id: int, _alias: String = "") -> void:
+	func _init(_id: int = -1, _alias: String = "") -> void:
 		id		  = _id
 		alias	  = _alias
 		sentences = []
 	
-	func add_sentence(sentence: Sentence) -> void:
+	func create_sentence() -> Sentence:
+		var sentence: Sentence = Sentence.new()
 		sentences.append(sentence)
+		return sentence
 	
 	func to_dict() -> Dictionary:
 		var sentence_dicts: Array[Dictionary]
 		for sentence in sentences:
 			sentence_dicts.append(sentence.to_dict())
 		var dict: Dictionary = {
-			"id": id,
 			"alias": alias,
 			"sentences": sentence_dicts
 		}
@@ -188,10 +218,16 @@ class Sentence:
 	var emotion_alias: String
 	var text         : String
 
-	func _init(a: String, t: String) -> void:
-		char_alias = a
-		text	   = t
+	func _init(_char_alias: String = "character alias", 
+			   _emotion_alias: String = "emotion alias",
+			   _text: String = "Hello, World!") -> void:
+		update(_char_alias, _emotion_alias, _text)
 		
+	func update(_char_alias: String, _emotion_alias: String, _text: String) -> void:
+		char_alias = _char_alias
+		emotion_alias = _emotion_alias
+		text = _text
+	
 	func to_dict() -> Dictionary:
 		var dict: Dictionary = {
 			"char_alias": char_alias,

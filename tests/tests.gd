@@ -15,49 +15,22 @@ func _run_all() -> void:
 		test.call()
 		i += 1
 
-func test_1() -> void:
-		# Character gen test
-		# DELETE
-	var char_gen = MDSGenerator.new()
-	var character: MDSTypes.Character = char_gen.create_character("Testella")
-	var emotion:   MDSTypes.Emotion = char_gen.create_emotion(
-		"Happy", 0.1, "image_path", "voice_path", "font_path"
-	)
-
-	char_gen.flush_emotion(character.get_alias())
-	
-	character = char_gen.create_character("Fooster")
-	emotion = char_gen.create_emotion(
-		"Happy", 0.1, "image_path", "voice_path", "font_path"
-	)
-	char_gen.flush_emotion(character.get_alias())
-	emotion = char_gen.create_emotion(
-		"Angry", 0.1, "image_path", "voice_path", "font_path"
-	)
-	char_gen.add_emotion(character, emotion)
-	
-	var json = JSON.new()
-	json.from_native(character, true)
-	print(json.data)
-	
-	char_gen.print_characters()
-
 func test_characters() -> void:
 	var characters := MDSTypes.Characters.new()
 	var temp_character: MDSTypes.Character
 	var temp_emotion  : MDSTypes.Emotion
 	
 	temp_character = MDSTypes.Character.new("Hero")
-	temp_emotion = MDSTypes.Emotion.new("Happy", 0.1, "path_font", "path_voice", "path_image")
+	temp_emotion = MDSTypes.Emotion.new("Happy", "path_voice", 0.1, "path_image", "path_font")
 	temp_character.emotions.append(temp_emotion)
-	temp_emotion = MDSTypes.Emotion.new("Angry", 0.1, "path_font", "path_voice", "path_image")
+	temp_emotion = MDSTypes.Emotion.new("Angry", "path_voice", 0.1, "path_image", "path_font")
 	temp_character.emotions.append(temp_emotion)
 	characters.add_character(temp_character)
 	
 	temp_character = MDSTypes.Character.new("Fren")
-	temp_emotion = MDSTypes.Emotion.new("Happy", 0.1, "path_font", "path_voice", "path_image")
+	temp_emotion = MDSTypes.Emotion.new("Happy", "path_voice", 0.1, "path_image", "path_font")
 	temp_character.emotions.append(temp_emotion)
-	temp_emotion = MDSTypes.Emotion.new("Angry", 0.1, "path_font", "path_voice", "path_image")
+	temp_emotion = MDSTypes.Emotion.new("Angry", "path_voice", 0.1, "path_image", "path_font")
 	temp_character.emotions.append(temp_emotion)
 	characters.add_character(temp_character)
 	
@@ -69,7 +42,7 @@ func test_dialogs() -> void:
 	var temp_dialog  : MDSTypes.Dialog
 	var temp_sentence: MDSTypes.Sentence
 	
-	temp_dialog = MDSTypes.Dialog.new(1, "First contact")
+	temp_dialog = MDSTypes.Dialog.new(-1, "First contact")
 	temp_sentence = MDSTypes.Sentence.new("Hero", "Abrrbrbbrbrbrbrbrbrbrb")
 	temp_dialog.add_sentence(temp_sentence)
 	temp_sentence = MDSTypes.Sentence.new("Fren", "AOAOOAOAAOA FENT")
@@ -84,7 +57,7 @@ func test_mdsdata() -> void:
 	var temp_dialog  : MDSTypes.Dialog
 	var temp_sentence: MDSTypes.Sentence
 	
-	temp_dialog = MDSTypes.Dialog.new(1)
+	temp_dialog = MDSTypes.Dialog.new(-1, "First")
 	temp_sentence = MDSTypes.Sentence.new("Hero", "Abrrbrbbrbrbrbrbrbrbrb")
 	temp_dialog.add_sentence(temp_sentence)
 	temp_sentence = MDSTypes.Sentence.new("Fren", "AOAOOAOAAOA FENT")
@@ -92,20 +65,22 @@ func test_mdsdata() -> void:
 	dialogs.add_dialog(temp_dialog)
 	
 	var characters := MDSTypes.Characters.new()
+	
 	var temp_character: MDSTypes.Character
 	var temp_emotion  : MDSTypes.Emotion
 	
 	temp_character = MDSTypes.Character.new("Hero")
-	temp_emotion = MDSTypes.Emotion.new("Happy", 0.1, "path_font", "path_voice", "path_image")
+	temp_emotion = MDSTypes.Emotion.new("Happy", "path_voice", 0.1, "path_image", "path_font")
 	temp_character.emotions.append(temp_emotion)
-	temp_emotion = MDSTypes.Emotion.new("Angry", 0.1, "path_font", "path_voice", "path_image")
+	temp_emotion = MDSTypes.Emotion.new("Angry", "path_voice", 0.1, "path_image", "path_font")
 	temp_character.emotions.append(temp_emotion)
 	characters.add_character(temp_character)
 	
 	temp_character = MDSTypes.Character.new("Fren")
-	temp_emotion = MDSTypes.Emotion.new("Happy", 0.1, "path_font", "path_voice", "path_image")
+	temp_emotion = MDSTypes.Emotion.new()
+	temp_emotion
 	temp_character.emotions.append(temp_emotion)
-	temp_emotion = MDSTypes.Emotion.new("Angry", 0.1, "path_font", "path_voice", "path_image")
+	temp_emotion = MDSTypes.Emotion.new("Angry", "path_voice", 0.1, "path_image", "path_font")
 	temp_character.emotions.append(temp_emotion)
 	characters.add_character(temp_character)
 
@@ -119,12 +94,20 @@ func test_mdsdata() -> void:
 	print(mdsdata.to_dict()) # ugly
 
 func test_generator() -> void:
+	# GUI._init
 	var generator := MDSGenerator.new()
+	# GUI.characters.buttons.create_character
 	var character: MDSTypes.Character = generator.create_character("Barney")
-	generator.create_emotion(
-		"Barney", "Happy", 0.1, "image_path", "voice_path", "font_path"
-	)
-	generator.flush_emotion(character.get_alias())
+	# GUI.characters.character.emotions.buttons.create_emotion
+	var emotion: MDSTypes.Emotion = generator.create_emotion(character)
+	# GUI.characters.character.emotions.buttons.(on field update)
+	generator.update_emotion(emotion, "Happy", "path_voice", 0.1, "path_image", "path_font")
+	# GUI.dialogs.buttons.create_dialog
+	var dialog: MDSTypes.Dialog = generator.create_dialog("New Arrival")
+	# GUI.dialogs.dialog.create_sentence
+	var sentence: MDSTypes.Sentence = generator.create_sentence(dialog)
+	# GUI.dialogs.dialog.(on sentence update)
+	generator.update_sentence(sentence, "Barney", "Happy", "What's poppin' gamer")
 	
-	
-	generator.print_data()
+	#generator.print_data()
+	generator.save_data("~/.", true)

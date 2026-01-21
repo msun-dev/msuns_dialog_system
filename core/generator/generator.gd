@@ -1,62 +1,68 @@
 class_name MDSGenerator extends Node
 
-var data: MDSTypes.MDSData
-
-var current_character: MDSTypes.Character
-var current_dialog   : MDSTypes.Dialog
-
-var temp_emotion: MDSTypes.Emotion
-var temp_dialog : MDSTypes.Dialog
+var mdsdata: MDSTypes.MDSData
 
 # TODO: Success codes on methods
 
 func _init() -> void:
-	data = MDSTypes.MDSData.new()
-	temp_emotion = null
+	mdsdata = MDSTypes.MDSData.new()
 
 func _ready() -> void:
 	# TODO: Signals connection or other shit
 	pass
 
+#region CLASSES_GENERATION
+
 func create_character(alias: String) -> MDSTypes.Character:
-	var character = MDSTypes.Character.new(alias)
-	data.get_characters().add_character(character)
-	# TODO: Retunr character from data?
+	var character: MDSTypes.Character = mdsdata.get_characters().create_character(alias)
 	return character
 
-func create_emotion(
-		character: MDSTypes.Character,
-		alias: String,
-		speed: float,
-		image: String,
-		voice: String,
-		font: String
-	) -> MDSTypes.Emotion:
-	var emotion := MDSTypes.Emotion.new(alias, speed, font, voice, image)
-	
-	temp_emotion = emotion
+func create_emotion(character: MDSTypes.Character) -> MDSTypes.Emotion:
+	var emotion: MDSTypes.Emotion = character.create_emotion()
 	return emotion
 	
-func create_dialog(alias: String = "") -> void:
-	var dialog := MDSTypes.Dialog.new(data.dialogs.get_latest_id(), alias)
-	data.dialogs.add_dialog(dialog)
+func create_dialog(alias: String = "New Dialog") -> MDSTypes.Dialog:
+	var dialog: MDSTypes.Dialog = mdsdata.get_dialogs().create_dialog(alias)
+	return dialog
 
-func flush_emotion(character_alias: String) -> void:
-	if !temp_emotion:
-		push_warning("`temp_emotion` is empty")
-		return
-	data.get_character(character_alias).add_emotion(temp_emotion)
-	temp_emotion = null
+func create_sentence(dialog: MDSTypes.Dialog) -> MDSTypes.Sentence:
+	var sentence: MDSTypes.Sentence = dialog.create_sentence()
+	return sentence
 
-func append_emotion_to_character(char: MDSTypes.Character, emotion: MDSTypes.Emotion) -> void:
-	char.add_emotion(emotion)
+#endregion
+
+#region CLASSES_UPDATES
+
+func update_character() -> void:
+	pass
+
+func update_emotion(
+	emotion: MDSTypes.Emotion, 
+	alias: String, 
+	voice: String, 
+	speed: float, 
+	image: String, 
+	font: String) -> void:
+	emotion.update(alias, voice, speed, image, font)
+
+func update_sentence(sentence: MDSTypes.Sentence, char_alias: String, emotion: String, text: String) -> void:
+	sentence.update(char_alias, emotion, text)
+
+#endregion
+
+#region MISC
 
 func clear_data() -> void:
-	data = MDSTypes.MDSData.new() 
+	mdsdata = MDSTypes.MDSData.new() 
 
-func save_data(prettify: bool) -> void:
-	var file: FileAccess = FileAccess.open(data.get_filename(), FileAccess.WRITE)
-	file.store_string(JSON.stringify(data, "\t" if prettify else ""))
+func save_data(initial_path: String = "", prettify: bool = false) -> void:
+	var full_path: String = initial_path + mdsdata.get_filename()
+	var file: FileAccess = FileAccess.open("./file.json", FileAccess.WRITE)
+	var string_mdsdata: String = JSON.stringify(mdsdata.to_dict(), "\t")
+	file.store_string(String(string_mdsdata))
 
 func print_data() -> void:
-	print(JSON.stringify(data.to_dict(), "\t"))
+	var mdsdata_string: String = JSON.stringify(mdsdata.to_dict(), "\t", false)
+	print(mdsdata_string)
+
+#endregion
