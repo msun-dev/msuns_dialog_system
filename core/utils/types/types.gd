@@ -71,10 +71,12 @@ class MDSData:
 	func get_dialogs() -> Dialogs:
 		return self.dialogs
 	
+	func get_voices() -> Array:
+		return self.characters.get_voices()
+	
 	#endregion
 	
 	func to_dict() -> Dictionary:
-		# TODO: to_dict > _to_String?
 		var dict: Dictionary = {
 			"filename"  : self.filename,
 			"characters": self.characters.to_array(),
@@ -109,6 +111,12 @@ class Characters:
 		var char: Character = self.characters[i]
 		return char
 	
+	func get_voices() -> Array:
+		var voices: Array = []
+		for character in self.characters:
+			voices.append(character.get_voices())
+		return voices
+	
 	func to_dict() -> Dictionary:
 		var character_array: Array[Dictionary]
 		for character in self.characters:
@@ -142,6 +150,15 @@ class Character:
 		
 	func get_alias() -> String:
 		return self.alias
+		
+	func get_voices() -> Array[String]:
+		var voices: Array[String]
+		for emotion in self.emotions:
+			var voice: String = emotion.get_voice()
+			# NB: Do we really need to check that?
+			if voice != "":
+				voices.append(voice)
+		return voices
 
 	func to_dict() -> Dictionary:
 		var emotion_array: Array[Dictionary]
@@ -166,6 +183,9 @@ class Emotion:
 			   _image: String = "image_path",
 			   _font : String = "font_path") -> void:
 		update(_alias, _voice, _speed, _image, _font)
+
+	func get_voice() -> String:
+		return self.voice
 
 	func update(_alias: String, _voice: String, _speed: float, _image: String, _font: String) -> void:
 		self.alias = _alias
@@ -256,9 +276,6 @@ class Dialog:
 			"sentences": sentence_array
 		}
 		return dictionary
-
-# TODO: int instead of char_alias	
-# TODO: Override variables
 
 class Sentence:
 	var char_alias   : String
