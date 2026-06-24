@@ -1,19 +1,56 @@
 class_name MDSDialogManager extends Node
 
-const TYPES = preload("res://addons/mds/core/utils/types/types.gd")
+# TODO: Shorten classnames: MDSDialogPlayer -> MDSPlayer, Dialogmanager -> Manager
 
-@onready var SignalBus = get_node("./SignalBus")
+@export var SignalBus: MDSManagerSignalBus
+@export var DialogPlayer: MDSDialogPlayer
 
 @export_category("Parameters")
 @export_file var data_file : String = ""
 
-var data: MDSTypes.MDSData
+var paraser: MDSParser 
+var data   : MDSTypes.MDSData
 
-func _init() -> void:
+func _init() -> void:	
+	paraser = MDSParser.new()
+	data    = null
+
+func _ready() -> void:
+	if SignalBus == null:
+		push_error("There is no SignalBus! Give it back!")
+	if DialogPlayer == null:
+		push_error("There is no DialogPlayer! Give it back!")
+
+	DialogPlayer.manager_signalbus = SignalBus
+
+#region SETUP_FUNCTIONS
+
+func set_layer(v: int) -> void:
+	DialogPlayer.set_layer(v)
+
+#endregion
+
+#region PLAYER_CONTROLS
+
+func clear_dialog() -> void:
+	DialogPlayer.clear()
 	pass
 
-func initialise_dialogs() -> void:
+func play_dialog(id: int) -> void: # TODO:
+	# User wants to play dialog. Let's spin up the show!
 	pass
 
-func play_dialog(id: int) -> void:
+func pause_dialog() -> void: # TODO:
 	pass
+
+func stop_dialog() -> void: # TODO:
+	pass
+
+func skip_dialog() -> void: # TODO:
+	pass
+
+func load_dialog(filepath: String) -> void: # TODO:
+	# User wants to swap datafile at runtime? Please!
+	pass
+
+#endregion

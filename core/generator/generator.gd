@@ -1,30 +1,28 @@
 class_name MDSGenerator
 
+# TODO: ? Success codes on methods
+
 var mdsdata: MDSTypes.MDSData
 
-# TODO: Success codes on methods
+const default_dialog_name: String = "New Dialog"
+const default_extension  : String = ".json"
 
 func _init() -> void:
 	mdsdata = MDSTypes.MDSData.new()
-	# TODO: Signals connection or other shit
 
 #region CLASSES_GENERATION
 
 func create_character(alias: String) -> MDSTypes.Character:
-	var character: MDSTypes.Character = mdsdata.get_characters().create_character(alias)
-	return character
+	return mdsdata.get_characters().create_character(alias) as MDSTypes.Character
 
 func create_emotion(character: MDSTypes.Character) -> MDSTypes.Emotion:
-	var emotion: MDSTypes.Emotion = character.create_emotion()
-	return emotion
+	return character.create_emotion() as MDSTypes.Emotion
 	
-func create_dialog(alias: String = "New Dialog") -> MDSTypes.Dialog:
-	var dialog: MDSTypes.Dialog = mdsdata.get_dialogs().create_dialog(alias)
-	return dialog
+func create_dialog(alias: String = default_dialog_name) -> MDSTypes.Dialog:
+	return mdsdata.get_dialogs().create_dialog(alias) as MDSTypes.Dialog
 
-func create_sentence(dialog: MDSTypes.Dialog) -> MDSTypes.Sentence:
-	var sentence: MDSTypes.Sentence = dialog.create_sentence()
-	return sentence
+func create_sentence(dialog: MDSTypes.Dialog) -> MDSTypes.Sentence: 
+	return dialog.create_sentence() as MDSTypes.Sentence
 
 #endregion
 
@@ -39,7 +37,7 @@ func update_emotion(
 	voice: String, 
 	speed: float, 
 	image: String, 
-	font: String) -> void:
+	font : String) -> void:
 	emotion.update(alias, voice, speed, image, font)
 
 func update_sentence(sentence: MDSTypes.Sentence, char_alias: String, emotion: String, text: String) -> void:
@@ -56,13 +54,9 @@ func print_data() -> void:
 	var mdsdata_string: String = JSON.stringify(mdsdata.to_dict(), "\t", false)
 	print(mdsdata_string)
 
-func save_data(initial_path: String = "", prettify: bool = false) -> String:
-	# TODO: Check if file exists: true ->  append (n) thingy
-	# TODO: Filepath check before append 
-	var full_path: String = initial_path + mdsdata.get_filename()
-	var file: FileAccess = FileAccess.open(full_path, FileAccess.WRITE)
-	var string_mdsdata: String = JSON.stringify(mdsdata.to_dict(), "\t")
-	file.store_string(String(string_mdsdata))
-	return full_path
+func save_data(path: String = "", prettify: bool = true) -> void:
+	var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
+	var string_mdsdata: String = JSON.stringify(mdsdata.to_dict(), "\t" if prettify else "", false, false)
+	file.store_string(string_mdsdata)
 
 #endregion

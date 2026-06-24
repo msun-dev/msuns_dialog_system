@@ -2,10 +2,11 @@
 class_name MDSTest extends EditorScript
 
 func _run() -> void:
-	test_parser()
+	print("Generator test"); test_generator()
+	print("Parser test");    test_parser()
 
 func test_generator() -> void:
-	# GUI._init
+	# GUI.Buttons.NewDialog
 	var generator := MDSGenerator.new()
 	# GUI.characters.buttons.create_character
 	var character: MDSTypes.Character = generator.create_character("Barney")
@@ -19,15 +20,26 @@ func test_generator() -> void:
 	var sentence: MDSTypes.Sentence = generator.create_sentence(dialog)
 	# GUI.dialogs.dialog.(on sentence update)
 	generator.update_sentence(sentence, "Barney", "Happy", "What's poppin' gamer")
-	# GUI.
+	# 
 	generator.print_data()
-	#var saved_path: String = generator.save_data("/home/msun/", true)
-	#print(saved_path)
-	
-	# GUI.
+	# GUI.Buttins.SaveAt
+	var path: String = "/home/msun/"
+	generator.save_data("/home/msun/data_file.json")
+	print("Saved file at: ", path)
 	
 func test_parser() -> void:
 	var parser := MDSParser.new()
 	var data: MDSTypes.MDSData = parser.parse_data("/home/msun/Desktop/life/programming/godot/4.5/video_subtitles/addons/mds/tests/test_data.json")
+	if data:
+		data.print_data()
+		data = null
 	
-	data.print_data()
+	data = parser.parse_data("/home/msun/Desktop/life/programming/godot/4.5/video_subtitles/addons/mds/tests/test_data_empty.json")
+	if data:
+		data.print_data()
+		data = null
+	
+	data = parser.parse_data("/home/msun/Desktop/life/programming/godot/4.5/video_subtitles/addons/mds/tests/test_data_emptier.json")
+	if data:
+		data.print_data()
+		data = null

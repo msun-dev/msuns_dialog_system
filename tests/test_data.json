@@ -4,7 +4,6 @@
 			"alias": "Barney",
 			"emotions": [
 				{
-					"alias": "Happy",
 					"font": "path_font",
 					"image": "path_image",
 					"speed": 0.1,

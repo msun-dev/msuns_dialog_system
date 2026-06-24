@@ -3,6 +3,9 @@ class_name MDSTypes
 # TODO: ? Replace types with actual types. voice: (String > AudioStream) etc
 # TODO: Add MDSAudioPlayer to Character
 # TODO: Bbcode support
+# TODO: Renames: character -> entity, emotion -> variation
+# TODO: Remove "Characters" and "Dialogs" classes and move methods to MDSData
+# TODO: fix emotions
 
 #region MDSData
 
@@ -100,6 +103,7 @@ class Characters:
 	func create_character(alias: String) -> Character:
 		var character := Character.new(alias)
 		self.characters.append(character)
+		print("Appending character ", character.get_alias(), )
 		return character
 	
 	func get_character_by_alias(alias: String) -> Character:
@@ -166,7 +170,7 @@ class Character:
 			emotion_array.append(emotion.to_dict())
 		var dictionary: Dictionary = {
 			"alias"   : self.alias,
-			"emotions": self.emotion_array
+			"emotions": self.emotions
 		}
 		return dictionary
 	
@@ -267,6 +271,9 @@ class Dialog:
 		self.sentences.append(sentence)
 		return sentence
 	
+	func get_voices() -> void:
+		pass
+	
 	func to_dict() -> Dictionary:
 		var sentence_array: Array[Dictionary]
 		for sentence in self.sentences:
@@ -286,6 +293,9 @@ class Sentence:
 			   _emotion_alias: String = "emotion alias",
 			   _text: String = "Hello, World!") -> void:
 		update(_char_alias, _emotion_alias, _text)
+	
+	func get_text() -> String:
+		return self.text
 		
 	func update(_char_alias: String, _emotion_alias: String, _text: String) -> void:
 		self.char_alias    = _char_alias

@@ -1,0 +1,74 @@
+[gd_scene load_steps=5 format=3 uid="uid://pilyhdutfl02"]
+
+[ext_resource type="Script" uid="uid://bacycm2ucyy4b" path="res://addons/mds/core/dialog_player/dialog_player.gd" id="1_eghhe"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_eghhe"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_dea8t"]
+size = Vector2(128, 128)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_i1rgi"]
+
+[node name="DialogPlayer" type="CanvasLayer" node_paths=PackedStringArray("avatar", "cooldown", "animations")]
+script = ExtResource("1_eghhe")
+avatar = NodePath("Container/Avatar")
+cooldown = NodePath("SpeechSpeed")
+animations = NodePath("Animations")
+
+[node name="Container" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialogBackground" type="TextureRect" parent="Container"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1388889
+anchor_top = 0.54320985
+anchor_right = 0.8611111
+anchor_bottom = 0.9382716
+grow_horizontal = 2
+grow_vertical = 0
+texture = SubResource("PlaceholderTexture2D_eghhe")
+metadata/_edit_use_anchors_ = true
+
+[node name="Avatar" type="TextureRect" parent="Container"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1736111
+anchor_top = 0.6419753
+anchor_right = 0.2847222
+anchor_bottom = 0.83950615
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("PlaceholderTexture2D_dea8t")
+stretch_mode = 3
+
+[node name="ProceedTexture" type="TextureRect" parent="Container"]
+layout_mode = 0
+anchor_left = 0.8194444
+anchor_top = 0.86419755
+anchor_right = 0.8541667
+anchor_bottom = 0.9259259
+texture = SubResource("PlaceholderTexture2D_i1rgi")
+metadata/_edit_use_anchors_ = true
+
+[node name="Text" type="RichTextLabel" parent="Container"]
+layout_mode = 0
+offset_left = 344.0
+offset_top = 368.0
+offset_right = 928.0
+offset_bottom = 592.0
+text = "pariatur adipisci et nihil odit dolores in dolorem veniam sapiente qui aut dolorem nemo quam et eos aliquam deleniti quisquam est eligendi eum qui aut blanditiis ut illum doloribus omnis laborum mollitia iste ex corrupti aut ab illo delectus et architecto rerum vel itaque voluptatibus ut accusamus autem sed aut pariatur voluptatem dolores et aut eligendi iusto asperiores quam consectetur nostrum aspernatur corporis et dolore similique aut et non quae dolore fugiat pariatur voluptas enim illo nulla rerum qui eaque sit at qui voluptatum dolorem quam quia voluptatem aperiam dolorem reiciendis qui quo rerum quas magni repellat aliquid iste rerum reprehenderit corporis excepturi itaque harum sed enim nostrum libero alias soluta necessitatibus odio neque debitis officiis vel quis rerum delectus quia nesciunt distinctio doloremque aut "
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+
+[node name="Voices" type="Node" parent="."]
+
+[node name="SpeechSpeed" type="Timer" parent="."]
+
+[node name="Animations" type="AnimationPlayer" parent="."]
