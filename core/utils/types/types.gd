@@ -102,8 +102,8 @@ class Characters:
 
 	func create_character(alias: String) -> Character:
 		var character := Character.new(alias)
+		character.set_alias(alias)
 		self.characters.append(character)
-		print("Appending character ", character.get_alias(), )
 		return character
 	
 	func get_character_by_alias(alias: String) -> Character:
@@ -151,7 +151,10 @@ class Character:
 
 	func add_emotion(e: Emotion) -> void:
 		self.emotions.append(e)
-		
+	
+	func set_alias(alias: String) -> void:
+		self.alias = alias
+	
 	func get_alias() -> String:
 		return self.alias
 		
@@ -170,7 +173,7 @@ class Character:
 			emotion_array.append(emotion.to_dict())
 		var dictionary: Dictionary = {
 			"alias"   : self.alias,
-			"emotions": self.emotions
+			"emotions": emotion_array
 		}
 		return dictionary
 	

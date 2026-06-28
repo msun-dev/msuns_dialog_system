@@ -39,7 +39,7 @@ func parse_data(filepath: String) -> MDSTypes.MDSData:
 			var sentence_data: MDSTypes.Sentence = dialog_data.create_sentence()
 			sentence_data.update(
 				sentence.get("char_alias", ""),
-				sentence.get("emotion", ""),
+				sentence.get("emotion_alias", ""),
 				sentence.get("text", ""))
 		#for sentence
 	#for dialog

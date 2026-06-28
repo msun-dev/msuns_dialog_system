@@ -1,13 +1,27 @@
 {
+	"filename": "new_dialog_data",
 	"characters": [
 		{
 			"alias": "Barney",
 			"emotions": [
 				{
-					"font": "path_font",
-					"image": "path_image",
+					"alias": "Happy",
+					"voice": "path_voice",
 					"speed": 0.1,
-					"voice": "path_voice"
+					"image": "path_image",
+					"font": "path_font"
+				}
+			]
+		},
+		{
+			"alias": "Reimu",
+			"emotions": [
+				{
+					"alias": "Drunk",
+					"voice": "path_voice",
+					"speed": 0.5,
+					"image": "path_image",
+					"font": "path_font"
 				}
 			]
 		}
@@ -18,11 +32,15 @@
 			"sentences": [
 				{
 					"char_alias": "Barney",
-					"emotion": "Happy",
+					"emotion_alias": "Happy",
 					"text": "What's poppin' gamer"
+				},
+				{
+					"char_alias": "Reimu",
+					"emotion_alias": "Drunk",
+					"text": "Games are not gaming, you feel me?"
 				}
 			]
 		}
-	],
-	"filename": "new_dialog_data"
+	]
 }
