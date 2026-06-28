@@ -54,8 +54,10 @@ func print_data() -> void:
 	var mdsdata_string: String = JSON.stringify(mdsdata.to_dict(), "\t", false)
 	print(mdsdata_string)
 
-func save_data(path: String = "", prettify: bool = true) -> void:
-	var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
+func save_data(path: String = "", name: String = "new_dialog.json", prettify: bool = true) -> void:
+	if !path.ends_with("/"): path+="/"
+	var fullpath: String = path+name;
+	var file: FileAccess = FileAccess.open(fullpath, FileAccess.WRITE)
 	var string_mdsdata: String = JSON.stringify(mdsdata.to_dict(), "\t" if prettify else "", false, false)
 	file.store_string(string_mdsdata)
 

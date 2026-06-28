@@ -23,9 +23,10 @@ func test_generator() -> void:
 	# 
 	generator.print_data()
 	# GUI.Buttins.SaveAt
-	var path: String = "/home/msun/"
-	generator.save_data("/home/msun/data_file.json")
-	print("Saved file at: ", path)
+	var path: String = "res://addons/mds/tests/results/"
+	var name: String = "data_file.json"
+	generator.save_data(path, name)
+	print("Saved file at: ", path, " as ", name)
 	
 func test_parser() -> void:
 	var parser := MDSParser.new()
