@@ -1,6 +1,6 @@
 class_name MDSDialogManager extends Node
 
-# TODO: Shorten classnames: MDSDialogPlayer -> MDSPlayer, Dialogmanager -> Manager
+# TODO: [BREAKING][ENCH] Shorten classnames: MDSDialogPlayer -> MDSPlayer, Dialogmanager -> Manager
 
 @export var SignalBus: MDSManagerSignalBus
 @export var DialogPlayer: MDSDialogPlayer

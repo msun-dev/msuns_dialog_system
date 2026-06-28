@@ -1,6 +1,6 @@
 # TODO: In-Godot dialog editor
 @tool
-#@icon("") TODO:
+#@icon("") TODO: [ENCH]
 
 class_name MDSDialogEditor extends EditorPlugin
 

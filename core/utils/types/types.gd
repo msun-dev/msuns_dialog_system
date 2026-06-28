@@ -1,11 +1,11 @@
 class_name MDSTypes
 
-# TODO: ? Replace types with actual types. voice: (String > AudioStream) etc
 # TODO: Add MDSAudioPlayer to Character
-# TODO: Bbcode support
-# TODO: Renames: character -> entity, emotion -> variation
-# TODO: Remove "Characters" and "Dialogs" classes and move methods to MDSData
-# TODO: fix emotions
+
+# TODO: [?] Replace types with actual types. voice: (String > AudioStream) etc
+# TODO: [ENCH] Bbcode support
+# TODO: [BREAKING] Remove "Characters" and "Dialogs" classes and move methods to MDSData
+# TODO: [BREAKING] Renames: character -> entity, emotion -> variation
 
 #region MDSData
 
@@ -56,14 +56,8 @@ class MDSData:
 		self.characters = Characters.new()
 		self.dialogs    = Dialogs.new()
 	
-	#region SETTERS
-	
 	func set_filename(name: String) -> void:
 		self.filename = name
-	
-	#endregion 
-	
-	#region GETTERS
 	
 	func get_filename() -> String:
 		return (self.filename + ".json")
@@ -76,9 +70,7 @@ class MDSData:
 	
 	func get_voices() -> Array:
 		return self.characters.get_voices()
-	
-	#endregion
-	
+		
 	func to_dict() -> Dictionary:
 		var dict: Dictionary = {
 			"filename"  : self.filename,
@@ -90,9 +82,6 @@ class MDSData:
 	func print_data() -> void:
 		print(JSON.stringify(self.to_dict(), "\t"))
 
-#endregion
-
-#region CHARACTERS
 
 class Characters:
 	var characters: Array[Character]
@@ -211,9 +200,6 @@ class Emotion:
 		}
 		return dict
 
-#endregion
-
-#region DIALOGS
 
 class Dialogs:
 	var dialogs: Array[Dialog]
@@ -312,5 +298,3 @@ class Sentence:
 			"text"         : self.text
 		}
 		return dict
-
-#endregion

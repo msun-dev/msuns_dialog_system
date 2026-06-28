@@ -13,6 +13,7 @@ func _init() -> void:
 #region CLASSES_GENERATION
 
 func create_character(alias: String) -> MDSTypes.Character:
+	# TODO: Check if exists
 	return mdsdata.get_characters().create_character(alias) as MDSTypes.Character
 
 func create_emotion(character: MDSTypes.Character) -> MDSTypes.Emotion:
@@ -41,6 +42,7 @@ func update_emotion(
 	emotion.update(alias, voice, speed, image, font)
 
 func update_sentence(sentence: MDSTypes.Sentence, char_alias: String, emotion: String, text: String) -> void:
+	# TODO: Character check
 	sentence.update(char_alias, emotion, text)
 
 #endregion

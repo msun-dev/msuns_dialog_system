@@ -27,8 +27,7 @@ func clear() -> void:
 	# TODO: Clear changed things in player	
 	pass
 
-func set_dialog(dialog: MDSTypes.Dialog) -> void:
-	# TODO: Load?
+func set_dialog(dialog: MDSTypes.Dialog) -> void: # TODO: 
 	pass
 
 func play_dialog() -> void:

@@ -1,7 +1,5 @@
 class_name MDSParser
 
-# TODO: ? Make static
-
 func _init() -> void:
 	pass
 
