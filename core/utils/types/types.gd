@@ -1,11 +1,12 @@
 class_name MDSTypes
 
-# TODO: Add MDSAudioPlayer to Character
+# TODO: [c] Add MDSAudioPlayer to Character
 
-# TODO: [?] Replace types with actual types. voice: (String > AudioStream) etc
-# TODO: [ENCH] Bbcode support
-# TODO: [BREAKING] Remove "Characters" and "Dialogs" classes and move methods to MDSData
-# TODO: [BREAKING] Renames: character -> entity, emotion -> variation
+# TODO: [ce] Add ability to not animate text
+# TODO: [?be] Replace types with actual types. voice: (String > AudioStream) etc
+# TODO: [e] Bbcode support
+# TODO: [be] Remove "Characters" and "Dialogs" classes and move methods to MDSData
+# TODO: [be] Renames: character -> entity, emotion -> variation
 
 #region MDSData
 
