@@ -69,6 +69,9 @@ class MDSData:
 	func get_dialogs() -> Dialogs:
 		return self.dialogs
 	
+	func get_dialog(id: int) -> Dialog:
+		return self.dialogs.get_dialog_by_id(id)
+	
 	func get_voices() -> Array:
 		return self.characters.get_voices()
 		
@@ -209,25 +212,22 @@ class Dialogs:
 		self.dialogs = []
 	
 	func get_dialog_by_alias() -> Dialog:
-		# TODO: Implement
+		# TODO: [c] Implement
 		push_error("You should not use this method. Yet!")
 		var dialog := MDSTypes.Dialog.new()
 		return dialog
 	
-	func get_dailog_by_id() -> Dialog:
-		# TODO: Implement
-		push_error("You should not use this method. Yet!")
-		var dialog := MDSTypes.Dialog.new()
-		return dialog
+	func get_dialog_by_id(id: int) -> Dialog:
+		return self.dialogs.get(id)
 	
-	func get_available_id() -> int:
-		# TODO: Implement
-		push_error("You should not use this method. Yet!")
-		var id: int = 0;
-		return id
+	func get_available_ids() -> Array[int]:
+		var ids: Array[int] = []
+		for d in dialogs:
+			ids.append(d.get_id())
+		return ids
 	
-	func create_dialog(alias: String) -> Dialog:
-		var dialog := Dialog.new(-1, alias)
+	func create_dialog(id: int, alias: String) -> Dialog:
+		var dialog := Dialog.new(id, alias)
 		self.dialogs.append(dialog)
 		return dialog
 	
@@ -261,8 +261,26 @@ class Dialog:
 		self.sentences.append(sentence)
 		return sentence
 	
+	func get_id() -> int:
+		return id
+	
+	func get_emotions() -> Array[Emotion]:
+		var emotions: Array[Emotion] = []
+		
+		return emotions
+	
 	func get_voices() -> void:
+		var voices: Array[String] = []
+		
+		for e in self.get_emotions():
+			e.get_voice()
+	
+	func get_character() -> void:
+		# TODO: [c] Implement
 		pass
+	
+	func get_first_sentence() -> MDSTypes.Sentence:
+		return self.sentences[0]
 	
 	func to_dict() -> Dictionary:
 		var sentence_array: Array[Dictionary]
@@ -286,6 +304,9 @@ class Sentence:
 	
 	func get_text() -> String:
 		return self.text
+		
+	func get_char_alias() -> String:
+		return self.char_alias
 		
 	func update(_char_alias: String, _emotion_alias: String, _text: String) -> void:
 		self.char_alias    = _char_alias
