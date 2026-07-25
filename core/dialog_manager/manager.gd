@@ -8,11 +8,11 @@ class_name MDSDialogManager extends Node
 @export_category("Parameters")
 @export_file var data_file : String = ""
 
-var paraser: MDSParser 
-var data   : MDSTypes.MDSData
+var parser: MDSParser 
+var data  : MDSTypes.MDSData
 
 func _init() -> void:	
-	paraser = MDSParser.new()
+	parser = MDSParser.new()
 	data    = null
 
 func _ready() -> void:
