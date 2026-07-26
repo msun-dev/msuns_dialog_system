@@ -102,8 +102,8 @@ class Character:
 		self.alias    = ""
 		self.emotions = []
 		
-	func create_emotion() -> MDSTypes.Emotion:
-		var emotion := MDSTypes.Emotion.new()
+	func create_emotion() -> Emotion:
+		var emotion := Emotion.new()
 		self.emotions.append(emotion)
 		return emotion
 
@@ -179,7 +179,7 @@ class Dialogs:
 	func get_dialog_by_alias() -> Dialog:
 		# TODO: [c] Implement
 		push_error("You should not use this method. Yet!")
-		var dialog := MDSTypes.Dialog.new()
+		var dialog := Dialog.new()
 		return dialog
 	
 	func get_dialog_by_id(id: int) -> Dialog:
@@ -245,7 +245,7 @@ class Dialog:
 		# TODO: [c] Implement
 		pass
 	
-	func get_first_sentence() -> MDSTypes.Sentence:
+	func get_first_sentence() -> Sentence:
 		return self.sentences[0]
 	
 	func to_dict() -> Dictionary:
