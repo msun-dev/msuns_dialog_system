@@ -8,45 +8,6 @@ class_name MDSTypes
 # TODO: [be] Remove "Characters" and "Dialogs" classes and move methods to MDSData
 # TODO: [be] Renames: character -> entity, emotion -> variation
 
-#region MDSData
-
-
-const data_dictionary: Dictionary = \
-# DO NOT USE.
-{
-		"filename": "new_mds_data.json",
-		"characters":
-			[
-				{
-					"character_alias": "new_character",
-					"emotions":
-						[
-							{
-								"emotion_alias": "new_emotion",
-								"voice": "voice_filepath",
-								"speed": 0.1,
-								"image": "image_filepath",
-								"font": "font_filepath"
-							}
-						]
-				}
-			],
-		"dialogs":
-			[
-				{
-					"dialog_alias": "new_dialog",
-					"sentences":
-						[
-							{
-								"character_alias": "character_alias",
-								"character_emotion": "character_emotion",
-								"text": "",
-							}
-						]
-				}
-			]
-}
-
 class MDSData:
 	var filename  : String
 	var characters: Characters
