@@ -30,17 +30,19 @@ func test_generator() -> void:
 	
 func test_parser() -> void:
 	var parser := MDSParser.new()
-	var data: MDSTypes.MDSData = parser.parse_data("/home/msun/Desktop/life/programming/godot/4.5/video_subtitles/addons/mds/tests/test_data.json")
+	var data: MDSTypes.MDSData = parser.parse_data("res://addons/mds/tests/results/data_file.json")
 	if data:
 		data.print_data()
 		data = null
 	
-	data = parser.parse_data("/home/msun/Desktop/life/programming/godot/4.5/video_subtitles/addons/mds/tests/test_data_empty.json")
+	print("Empty dict")
+	data = parser.parse_data("res://addons/mds/tests/test_data_empty.json")
 	if data:
 		data.print_data()
 		data = null
 	
-	data = parser.parse_data("/home/msun/Desktop/life/programming/godot/4.5/video_subtitles/addons/mds/tests/test_data_emptier.json")
+	print("Empty file")
+	data = parser.parse_data("res://addons/mds/tests/test_data_emptier.json")
 	if data:
 		data.print_data()
 		data = null
