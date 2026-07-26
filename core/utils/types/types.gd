@@ -9,9 +9,10 @@ class_name MDSTypes
 # TODO: [be] Renames: character -> entity, emotion -> variation
 
 class MDSData:
-	var filename  : String
-	var characters: Characters
-	var dialogs   : Dialogs
+	var   filename  : String
+	var   characters: Characters
+	var   dialogs   : Dialogs
+	const extension : StringName = ".json"
 	
 	func _init() -> void:
 		self.filename   = "new_dialog_data"
@@ -22,6 +23,9 @@ class MDSData:
 		self.filename = name
 	
 	func get_filename() -> String:
+		return self.filename
+		
+	func get_filename_full() -> String:
 		return (self.filename + ".json")
 		
 	func get_characters() -> Characters:
