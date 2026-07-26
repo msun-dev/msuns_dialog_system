@@ -19,8 +19,9 @@ func create_character(alias: String) -> MDSTypes.Character:
 func create_emotion(character: MDSTypes.Character) -> MDSTypes.Emotion:
 	return character.create_emotion() as MDSTypes.Emotion
 	
-func create_dialog(alias: String = default_dialog_name) -> MDSTypes.Dialog:
-	return mdsdata.get_dialogs().create_dialog(alias) as MDSTypes.Dialog
+func create_dialog(id: int, alias: String) -> MDSTypes.Dialog:
+	# TODO: [e] Check if id/alias exists
+	return mdsdata.get_dialogs().create_dialog(id, alias) as MDSTypes.Dialog
 
 func create_sentence(dialog: MDSTypes.Dialog) -> MDSTypes.Sentence: 
 	return dialog.create_sentence() as MDSTypes.Sentence

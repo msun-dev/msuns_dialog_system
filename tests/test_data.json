@@ -28,6 +28,7 @@
 	],
 	"dialogs": [
 		{
+			"id": 1,
 			"alias": "New Arrival",
 			"sentences": [
 				{

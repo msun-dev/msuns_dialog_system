@@ -188,6 +188,7 @@ class Dialogs:
 		return ids
 	
 	func create_dialog(id: int, alias: String) -> Dialog:
+		print("Creating id ", id)
 		var dialog := Dialog.new(id, alias)
 		self.dialogs.append(dialog)
 		return dialog
@@ -248,6 +249,7 @@ class Dialog:
 		for sentence in self.sentences:
 			sentence_array.append(sentence.to_dict())
 		var dictionary: Dictionary = {
+			"id"       : self.id,
 			"alias"    : self.alias,
 			"sentences": sentence_array
 		}

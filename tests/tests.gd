@@ -15,7 +15,7 @@ func test_generator() -> void:
 	# GUI.characters.character.emotions.buttons.(on field update)
 	generator.update_emotion(emotion, "Happy", "path_voice", 0.1, "path_image", "path_font")
 	# GUI.dialogs.buttons.create_dialog
-	var dialog: MDSTypes.Dialog = generator.create_dialog("New Arrival")
+	var dialog: MDSTypes.Dialog = generator.create_dialog(1, "New Arrival")
 	# GUI.dialogs.dialog.create_sentence
 	var sentence: MDSTypes.Sentence = generator.create_sentence(dialog)
 	# GUI.dialogs.dialog.(on sentence update)
