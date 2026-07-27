@@ -30,20 +30,28 @@ func create_sentence(dialog: MDSTypes.Dialog) -> MDSTypes.Sentence:
 
 #region CLASSES_UPDATES
 
-func update_character() -> void:
+func update_character() -> void: # TODO: [c] Implement
 	pass
 
 func update_emotion(
-	emotion: MDSTypes.Emotion, 
-	alias: String, 
-	voice: String, 
-	speed: float, 
-	image: String, 
-	font : String) -> void:
+		emotion: MDSTypes.Emotion, 
+		alias: String, 
+		voice: String, 
+		speed: float, 
+		image: String, 
+		font : String
+	) -> void:
+	
 	emotion.update(alias, voice, speed, image, font)
 
-func update_sentence(sentence: MDSTypes.Sentence, char_alias: String, emotion: String, text: String) -> void:
-	# TODO: Character check
+func update_sentence(
+		sentence: MDSTypes.Sentence,
+		char_alias: String,
+		emotion: String,
+		text: String
+	) -> void:
+	# TODO: [?] Character check
+	
 	sentence.update(char_alias, emotion, text)
 
 #endregion
