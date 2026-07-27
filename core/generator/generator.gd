@@ -12,18 +12,22 @@ func _init() -> void:
 
 #region CLASSES_GENERATION
 
-func create_character(alias: String) -> MDSTypes.Character:
-	# TODO: Check if exists
-	return mdsdata.get_characters().create_character(alias) as MDSTypes.Character
+func create_character(id: int, alias: String) -> MDSTypes.Character:
+	# TODO: [ce] Check if exists
+	return mdsdata.create_character(id, alias) as MDSTypes.Character
 
 func create_emotion(character: MDSTypes.Character) -> MDSTypes.Emotion:
+	# TODO: [ce] Direct creation instead of character class
+	# TODO: [ce] Check if exists
 	return character.create_emotion() as MDSTypes.Emotion
 	
 func create_dialog(id: int, alias: String) -> MDSTypes.Dialog:
-	# TODO: [e] Check if id/alias exists
-	return mdsdata.get_dialogs().create_dialog(id, alias) as MDSTypes.Dialog
+	# TODO: [ce] Check if id/alias exists
+	return mdsdata.create_dialog(id, alias) as MDSTypes.Dialog
 
 func create_sentence(dialog: MDSTypes.Dialog) -> MDSTypes.Sentence: 
+	# TODO: [ce] Direct creation instead of character class
+	# TODO: [ce] Check if exists
 	return dialog.create_sentence() as MDSTypes.Sentence
 
 #endregion

@@ -16,7 +16,8 @@ func parse_data(filepath: String) -> MDSTypes.MDSData:
 		push_warning("MDSParser._read_file: returned an empty string!")
 		return MDSTypes.MDSData.new()
 	
-	assert(JSON.parse_string(data_string) != {}, "")
+	assert(JSON.parse_string(data_string) != {}, "Huh?") # TODO: [c] What the fuck is this assert?
+	
 	var data_dict: Dictionary = JSON.parse_string(data_string)
 	if (data_dict == {}):
 		push_warning("MDSParser: Got an empty dictionary after parsing the string!")
@@ -25,7 +26,8 @@ func parse_data(filepath: String) -> MDSTypes.MDSData:
 	var data := MDSTypes.MDSData.new()
 	var characters: Array = get_data(data_dict, "characters", [])
 	for character in characters:
-		var char_data: MDSTypes.Character = data.get_characters().create_character(
+		var char_data: MDSTypes.Character = data.create_character(
+			get_data(character, "id", -1),
 			get_data(character, "alias", "")
 		)
 		var emotions: Array = get_data(character, "emotions", [])
@@ -42,7 +44,7 @@ func parse_data(filepath: String) -> MDSTypes.MDSData:
 	#for character
 	var dialogs: Array = get_data(data_dict, "dialogs", [])
 	for dialog in dialogs:
-		var dialog_data: MDSTypes.Dialog = data.get_dialogs().create_dialog(
+		var dialog_data: MDSTypes.Dialog = data.create_dialog(
 			get_data(dialog, "id", -1),
 			get_data(dialog, "alias", "")
 		)
@@ -62,10 +64,3 @@ func _read_file(filepath: String) -> String:
 	var file: FileAccess = FileAccess.open(filepath, 1)
 	var string_data: String = file.get_as_text()
 	return string_data
-
-#region RESOURCES_INSTANCING
-
-func _instance_objects() -> void:
-	pass
-
-#endregion

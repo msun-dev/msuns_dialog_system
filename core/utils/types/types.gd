@@ -3,22 +3,23 @@ class_name MDSTypes
 # TODO: [c] Add MDSAudioPlayer to Character
 
 # TODO: [ce] Add ability to not animate text
-# TODO: [?be] Replace types with actual types. voice: (String > AudioStream) etc
 # TODO: [e] Bbcode support
 # TODO: [be] Remove "Characters" and "Dialogs" classes and move methods to MDSData
 # TODO: [be] Renames: character -> entity, emotion -> variation
 
 class MDSData:
 	var   filename  : String
-	var   characters: Characters
-	var   dialogs   : Dialogs
 	const extension : StringName = ".json"
+	var   characters: Array[Character]
+	var   dialogs   : Array[Dialog]
 	
 	func _init() -> void:
 		self.filename   = "new_dialog_data"
-		self.characters = Characters.new()
-		self.dialogs    = Dialogs.new()
+		self.characters = []
+		self.dialogs    = []
 	
+	
+	# Filename	
 	func set_filename(name: String) -> void:
 		self.filename = name
 	
@@ -27,24 +28,79 @@ class MDSData:
 		
 	func get_filename_full() -> String:
 		return (self.filename + ".json")
-		
-	func get_characters() -> Characters:
+	
+	
+	# Characters
+	func create_character(id: int, alias: String) -> Character:
+		var character := Character.new(id, alias)
+		self.characters.append(character)
+		return character
+	
+	func get_character_by_id(id: int) -> Character: # TODO: [t]
+		for c in self.characters:
+			if (c.id == id):
+				return c
+		return null
+	
+	func get_character_by_alias(alias: String) -> Character: # TODO: [t]
+		for character in self.characters:
+			if (character.alias == alias):
+				return character
+		return null
+	
+	func get_characters() -> Array[Character]:
 		return self.characters
-		
-	func get_dialogs() -> Dialogs:
+	
+	func get_characters_in_dialog(id: int) -> Array[Character]: # TODO: [t]
+		var c: Array[Character] = []
+		var d: Dialog = self.get_dialog_by_id(id)
+		var cas: Array[String] = []
+		for s in d.sentences:
+			var ca: String = s.char_alias 
+			if (ca not in cas):
+				cas.append(s)
+		for a in cas:
+			c.append(self.get)
+		return c
+	
+	func get_voices() -> Array: # TODO: [c] Redo the voices thing
+		var voices: Array = []
+		for character in self.characters:
+			voices.append(character.get_voices())
+		return voices
+	
+	
+	# Dialogs
+	func create_dialog(id: int, alias: String) -> Dialog:
+		var dialog := Dialog.new(id, alias)
+		self.dialogs.append(dialog)
+		return dialog
+	
+	func get_dialogs() -> Array[Dialog]:
 		return self.dialogs
 	
-	func get_dialog(id: int) -> Dialog:
-		return self.dialogs.get_dialog_by_id(id)
+	func get_dialog_by_id(id: int) -> Dialog: # TODO: [c]
+		return Dialog.new()
 	
-	func get_voices() -> Array:
-		return self.characters.get_voices()
+	func get_dialog_by_alias(alias: String) -> Dialog: # TODO: [c]
+		return Dialog.new()
 		
+	func get_available_dialog_ids() -> Array[int]: # TODO: [t]
+		var ids: Array[int] = []
+		for d in dialogs:
+			ids.append(d.get_id())
+		return ids
+	
+	# Utils
 	func to_dict() -> Dictionary:
+		var cs: Array[Dictionary] = []
+		for c in self.characters: cs.append(c.to_dict())
+		var ds: Array[Dictionary] = []
+		for d in self.dialogs: ds.append(d.to_dict())
 		var dict: Dictionary = {
 			"filename"  : self.filename,
-			"characters": self.characters.to_array(),
-			"dialogs"   : self.dialogs.to_array()
+			"characters": cs,
+			"dialogs"   : ds
 		}
 		return dict
 
@@ -52,63 +108,20 @@ class MDSData:
 		print(JSON.stringify(self.to_dict(), "\t"))
 
 
-class Characters:
-	var characters: Array[Character]
-
-	func _init() -> void:
-		self.characters = []
-
-	func create_character(alias: String) -> Character:
-		var character := Character.new(alias)
-		character.set_alias(alias)
-		self.characters.append(character)
-		return character
-	
-	func get_character_by_alias(alias: String) -> Character:
-		var i: int = 0
-		for character in self.characters:
-			if character.alias == alias:
-				break
-			i += 1
-		var char: Character = self.characters[i]
-		return char
-	
-	func get_voices() -> Array:
-		var voices: Array = []
-		for character in self.characters:
-			voices.append(character.get_voices())
-		return voices
-	
-	func to_dict() -> Dictionary:
-		var character_array: Array[Dictionary]
-		for character in self.characters:
-			character_array.append(character.to_dict())
-		var dictionary: Dictionary = {
-			"characters": character_array
-		}
-		return dictionary
-
-	func to_array() -> Array[Dictionary]:
-		var character_array: Array[Dictionary]
-		for character in self.characters:
-			character_array.append(character.to_dict())
-		return character_array
-
 class Character:
+	var id      : int
 	var alias   : String
 	var emotions: Array[Emotion]
 	
-	func _init(a: String) -> void:
-		self.alias    = ""
+	func _init(id: int = -1, a: String = "") -> void:
+		self.id       = id;
+		self.alias    = a
 		self.emotions = []
 		
-	func create_emotion() -> Emotion:
+	func create_emotion() -> Emotion: # TODO: [c] Parameters
 		var emotion := Emotion.new()
 		self.emotions.append(emotion)
 		return emotion
-
-	func add_emotion(e: Emotion) -> void:
-		self.emotions.append(e)
 	
 	func set_alias(alias: String) -> void:
 		self.alias = alias
@@ -130,6 +143,7 @@ class Character:
 		for emotion in self.emotions:
 			emotion_array.append(emotion.to_dict())
 		var dictionary: Dictionary = {
+			"id"      : self.id,
 			"alias"   : self.alias,
 			"emotions": emotion_array
 		}
@@ -137,22 +151,28 @@ class Character:
 	
 class Emotion:
 	var alias: String
-	var voice: String
-	var speed: float
-	var image: String
-	var font : String
+	var voice: String # path
+	var speed: float 
+	var image: String # path
+	var font : String # path
 	
 	func _init(_alias: String = "New Emotion",
 			   _voice: String = "voice_path",
 			   _speed: float = 0.5,
 			   _image: String = "image_path",
-			   _font : String = "font_path") -> void:
+			   _font : String = "font_path"
+			) -> void:
 		update(_alias, _voice, _speed, _image, _font)
 
 	func get_voice() -> String:
 		return self.voice
 
-	func update(_alias: String, _voice: String, _speed: float, _image: String, _font: String) -> void:
+	func update(_alias: String,
+				_voice: String,
+				_speed: float,
+				_image: String,
+				_font: String
+			) -> void:
 		self.alias = _alias
 		self.voice = _voice
 		self.speed = _speed
@@ -168,49 +188,7 @@ class Emotion:
 			"font" : self.font
 		}
 		return dict
-
-
-class Dialogs:
-	var dialogs: Array[Dialog]
-	
-	func _init() -> void:
-		self.dialogs = []
-	
-	func get_dialog_by_alias() -> Dialog:
-		# TODO: [c] Implement
-		push_error("You should not use this method. Yet!")
-		var dialog := Dialog.new()
-		return dialog
-	
-	func get_dialog_by_id(id: int) -> Dialog:
-		return self.dialogs.get(id)
-	
-	func get_available_ids() -> Array[int]:
-		var ids: Array[int] = []
-		for d in dialogs:
-			ids.append(d.get_id())
-		return ids
-	
-	func create_dialog(id: int, alias: String) -> Dialog:
-		print("Creating id ", id)
-		var dialog := Dialog.new(id, alias)
-		self.dialogs.append(dialog)
-		return dialog
-	
-	func to_dict() -> Dictionary:
-		var dialog_array: Array[Dictionary]
-		for dialog in self.dialogs:
-			dialog_array.append(dialog.to_dict())
-		var dictionary: Dictionary = {
-			"dialogs": dialog_array
-		}
-		return dictionary
-	
-	func to_array() -> Array[Dictionary]:
-		var dialog_array: Array[Dictionary]
-		for dialog in self.dialogs:
-			dialog_array.append(dialog.to_dict())
-		return dialog_array
+		
 
 class Dialog:
 	var id		 : int
@@ -259,6 +237,7 @@ class Dialog:
 		}
 		return dictionary
 
+
 class Sentence:
 	var char_alias   : String
 	var emotion_alias: String
@@ -266,7 +245,8 @@ class Sentence:
 
 	func _init(_char_alias: String = "character alias", 
 			   _emotion_alias: String = "emotion alias",
-			   _text: String = "Hello, World!") -> void:
+			   _text: String = "Hello, World!"
+			) -> void:
 		update(_char_alias, _emotion_alias, _text)
 	
 	func get_text() -> String:
