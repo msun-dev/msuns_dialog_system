@@ -15,7 +15,6 @@ class MDSData:
 		self.characters = []
 		self.dialogs    = []
 	
-	
 	# Filename	
 	func set_filename(name: String) -> void:
 		self.filename = name
@@ -51,7 +50,7 @@ class MDSData:
 	func get_characters_in_dialog(id: int) -> Array[Character]: # TODO: [t]
 		var c: Array[Character] = []
 		var d: Dialog = self.get_dialog_by_id(id)
-		var cas: Array[String] = []
+		var cas: Array[StringName] = []
 		for s in d.sentences:
 			var ca: String = s.char_alias 
 			if (ca not in cas):
@@ -199,7 +198,6 @@ class Emotion:
 		}
 		return dict
 		
-
 class Dialog:
 	var id		 : int
 	var alias	 : String
@@ -234,7 +232,6 @@ class Dialog:
 			"sentences": sentence_array
 		}
 		return dictionary
-
 
 class Sentence:
 	var char_alias   : String
