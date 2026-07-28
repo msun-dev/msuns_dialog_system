@@ -1,8 +1,5 @@
 class_name MDSTypes
 
-# TODO: [c] Add MDSAudioPlayer to Character
-
-# TODO: [ce] Add ability to not animate text
 # TODO: [e] Bbcode support
 # TODO: [be] Remove "Characters" and "Dialogs" classes and move methods to MDSData
 # TODO: [be] Renames: character -> entity, emotion -> variation
@@ -63,11 +60,11 @@ class MDSData:
 			c.append(self.get)
 		return c
 	
-	func get_voices() -> Array: # TODO: [c] Redo the voices thing
-		var voices: Array = []
+	func get_voice_aliases() -> Array[StringName]:
+		var voice_aliases: Array[StringName] = []
 		for character in self.characters:
-			voices.append(character.get_voices())
-		return voices
+			voice_aliases.append(character.get_voices())
+		return voice_aliases
 	
 	
 	# Dialogs
@@ -79,12 +76,23 @@ class MDSData:
 	func get_dialogs() -> Array[Dialog]:
 		return self.dialogs
 	
-	func get_dialog_by_id(id: int) -> Dialog: # TODO: [c]
-		return Dialog.new()
+	func get_dialog_by_id(id: int) -> Dialog:
+		for d in self.dialogs:
+			if (d.id == id):
+				return d
+		return null
 	
-	func get_dialog_by_alias(alias: String) -> Dialog: # TODO: [c]
-		return Dialog.new()
-		
+	func get_dialog_by_alias(alias: String) -> Dialog:
+		for d in self.dialogs:
+			if (d.alias == alias):
+				return d
+		return null
+		#
+		#var i: int = self.dialogs.find_custom(
+			#(func(alias, dialog): return dialog if dialog.alias == alias else null).bind(alias)
+		#)
+		#return self.dialogs[i]
+
 	func get_available_dialog_ids() -> Array[int]: # TODO: [t]
 		var ids: Array[int] = []
 		for d in dialogs:
@@ -118,22 +126,27 @@ class Character:
 		self.alias    = a
 		self.emotions = []
 		
-	func create_emotion() -> Emotion: # TODO: [c] Parameters
-		var emotion := Emotion.new()
+	func create_emotion(
+			alias: String,
+			voice: String,
+			speed: float,
+			image: String,
+			font : String
+		) -> Emotion:
+		var emotion := Emotion.new(alias, voice, speed, image, font)
 		self.emotions.append(emotion)
 		return emotion
 	
-	func set_alias(alias: String) -> void:
-		self.alias = alias
+	func get_emotion	(alias: String) -> Emotion:
+		for e in self.emotions:
+			if (e.alias == alias):
+				return e
+		return null
 	
-	func get_alias() -> String:
-		return self.alias
-		
-	func get_voices() -> Array[String]:
-		var voices: Array[String]
+	func get_voices() -> Array[StringName]:
+		var voices: Array[StringName]
 		for emotion in self.emotions:
 			var voice: String = emotion.get_voice()
-			# NB: Do we really need to check that?
 			if voice != "":
 				voices.append(voice)
 		return voices
@@ -163,9 +176,6 @@ class Emotion:
 			   _font : String = "font_path"
 			) -> void:
 		update(_alias, _voice, _speed, _image, _font)
-
-	func get_voice() -> String:
-		return self.voice
 
 	func update(_alias: String,
 				_voice: String,
@@ -200,28 +210,16 @@ class Dialog:
 		self.alias	  = _alias
 		self.sentences = []
 	
-	func create_sentence() -> Sentence:
-		var sentence: Sentence = Sentence.new()
+	func create_sentence(char_alias: String, emotion_alias: String, text: String) -> Sentence:
+		var sentence: Sentence = Sentence.new(char_alias, emotion_alias, text)
 		self.sentences.append(sentence)
 		return sentence
 	
-	func get_id() -> int:
-		return id
-	
-	func get_emotions() -> Array[Emotion]:
-		var emotions: Array[Emotion] = []
-		
-		return emotions
-	
-	func get_voices() -> void:
-		var voices: Array[String] = []
-		
-		for e in self.get_emotions():
-			e.get_voice()
-	
-	func get_character() -> void:
-		# TODO: [c] Implement
-		pass
+	func get_character_aliases() -> Array[StringName]:
+		var ca: Array[StringName] = []
+		for s in self.sentences:
+			ca.append(s.char_alias)
+		return ca
 	
 	func get_first_sentence() -> Sentence:
 		return self.sentences[0]
@@ -249,12 +247,6 @@ class Sentence:
 			) -> void:
 		update(_char_alias, _emotion_alias, _text)
 	
-	func get_text() -> String:
-		return self.text
-		
-	func get_char_alias() -> String:
-		return self.char_alias
-		
 	func update(_char_alias: String, _emotion_alias: String, _text: String) -> void:
 		self.char_alias    = _char_alias
 		self.emotion_alias = _emotion_alias
