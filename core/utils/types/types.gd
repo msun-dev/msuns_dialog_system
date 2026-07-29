@@ -5,33 +5,24 @@ class_name MDSTypes
 # TODO: [be] Renames: character -> entity, emotion -> variation
 
 class MDSData:
-	var   filename  : String
-	const extension : StringName = ".json"
+	var   name      : String
 	var   characters: Array[Character]
 	var   dialogs   : Array[Dialog]
 	
 	func _init() -> void:
-		self.filename   = "new_dialog_data"
+		self.name       = ""
 		self.characters = []
 		self.dialogs    = []
 	
 	# Filename	
-	func set_filename(name: String) -> void:
-		self.filename = name
+	func set_name(name: String) -> void:
+		self.name = name
 	
-	func get_filename() -> String:
-		return self.filename
-		
-	func get_filename_full() -> String:
-		return (self.filename + ".json")
+	func get_name() -> String:
+		return self.name
 	
 	
-	# Characters
-	func create_character(id: int, alias: String) -> Character:
-		var character := Character.new(id, alias)
-		self.characters.append(character)
-		return character
-	
+	# Characters	
 	func get_character_by_id(id: int) -> Character: # TODO: [t]
 		for c in self.characters:
 			if (c.id == id):
@@ -67,11 +58,6 @@ class MDSData:
 	
 	
 	# Dialogs
-	func create_dialog(id: int, alias: String) -> Dialog:
-		var dialog := Dialog.new(id, alias)
-		self.dialogs.append(dialog)
-		return dialog
-	
 	func get_dialogs() -> Array[Dialog]:
 		return self.dialogs
 	
@@ -105,7 +91,7 @@ class MDSData:
 		var ds: Array[Dictionary] = []
 		for d in self.dialogs: ds.append(d.to_dict())
 		var dict: Dictionary = {
-			"filename"  : self.filename,
+			"name"      : self.name,
 			"characters": cs,
 			"dialogs"   : ds
 		}
@@ -114,29 +100,20 @@ class MDSData:
 	func print_data() -> void:
 		print(JSON.stringify(self.to_dict(), "\t"))
 
-
 class Character:
 	var id      : int
 	var alias   : String
 	var emotions: Array[Emotion]
 	
-	func _init(id: int = -1, a: String = "") -> void:
+	func _init(a: String = "", id: int = -1) -> void:
 		self.id       = id;
 		self.alias    = a
 		self.emotions = []
-		
-	func create_emotion(
-			alias: String,
-			voice: String,
-			speed: float,
-			image: String,
-			font : String
-		) -> Emotion:
-		var emotion := Emotion.new(alias, voice, speed, image, font)
-		self.emotions.append(emotion)
-		return emotion
 	
-	func get_emotion	(alias: String) -> Emotion:
+	func update(alias: String) -> void:
+		self.alias = alias
+	
+	func get_emotion(alias: String) -> Emotion:
 		for e in self.emotions:
 			if (e.alias == alias):
 				return e
@@ -168,13 +145,14 @@ class Emotion:
 	var image: String # path
 	var font : String # path
 	
-	func _init(_alias: String = "New Emotion",
-			   _voice: String = "voice_path",
-			   _speed: float = 0.5,
-			   _image: String = "image_path",
-			   _font : String = "font_path"
-			) -> void:
-		update(_alias, _voice, _speed, _image, _font)
+	func _init(
+			alias: String = "New Emotion",
+			voice: String = "voice_path",
+			speed: float = 0.25,
+			image: String = "image_path",
+			font : String = "font_path"
+		) -> void:
+		update(alias, voice, speed, image, font)
 
 	func update(_alias: String,
 				_voice: String,
@@ -208,19 +186,17 @@ class Dialog:
 		self.alias	  = _alias
 		self.sentences = []
 	
-	func create_sentence(char_alias: String, emotion_alias: String, text: String) -> Sentence:
-		var sentence: Sentence = Sentence.new(char_alias, emotion_alias, text)
-		self.sentences.append(sentence)
-		return sentence
-	
 	func get_character_aliases() -> Array[StringName]:
 		var ca: Array[StringName] = []
 		for s in self.sentences:
 			ca.append(s.char_alias)
 		return ca
 	
-	func get_first_sentence() -> Sentence:
-		return self.sentences[0]
+	func get_size() -> int:
+		return self.sentences.size()
+	
+	func get_sentence(id: int) -> Sentence:
+		return self.sentences.get(id)
 	
 	func to_dict() -> Dictionary:
 		var sentence_array: Array[Dictionary]
