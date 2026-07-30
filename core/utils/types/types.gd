@@ -180,9 +180,9 @@ class Dialog:
 	var alias	 : String
 	var sentences: Array[Sentence]
 	
-	func _init(_id: int = -1, _alias: String = "") -> void:
-		self.id		  = _id
-		self.alias	  = _alias
+	func _init(id: int = -1, alias: String = "") -> void:
+		self.id		  = id
+		self.alias	  = alias
 		self.sentences = []
 	
 	func get_character_aliases() -> Array[StringName]:
