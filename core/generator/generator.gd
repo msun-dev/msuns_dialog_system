@@ -41,7 +41,7 @@ func create_character(alias: String, id: int = -1) -> MDSTypes.Character:
 			if (c.id == id):
 				id += 1
 		
-	var character := MDSTypes.Character.new(alias, id)
+	var character := MDSTypes.Character.new(id, alias)
 	self.mdsdata.characters.append(character)
 	return character
 
@@ -60,10 +60,11 @@ func create_emotion(
 			image: String,
 			font : String
 		) -> MDSTypes.Emotion:
-		if (character.get_emotion(alias) != null):
-			push_error("Emotion with this alias already exists! Choose another!")
-			return null
-		var emotion := MDSTypes.Emotion.new(alias, voice, speed, image, font)
+		var id := 0
+		for emotion in character.emotions:
+			if (emotion.id == id):
+				id = emotion.id + 1
+		var emotion := MDSTypes.Emotion.new(id, alias, voice, speed, image, font)
 		character.emotions.append(emotion)
 		return emotion
 
@@ -72,51 +73,42 @@ func create_emotion_empty(character: MDSTypes.Character) -> MDSTypes.Emotion:
 
 func update_emotion(
 		emotion: MDSTypes.Emotion, 
-		alias: String, 
-		voice: String, 
-		speed: float, 
-		image: String, 
-		font : String
+		alias: String = emotion.alias,
+		voice: String = emotion.voice, 
+		speech_delay: float = emotion.speech_delay, 
+		image: String = emotion.image, 
+		font : String = emotion.font
 	) -> void:
-	# TODO: [eb] Check if alias already exists or else bug!
-	emotion.update(alias, voice, speed, image, font)
+	emotion.update(alias, voice, speech_delay, image, font)
 
 # Dialogs
 func create_dialog(alias: String, id: int = -1) -> MDSTypes.Dialog:
 	if (id == -1):
 		id = 0
-		for d in self.mdsdata.dialogs:
-			if (d.id == id):
+		for dialog in self.mdsdata.dialogs:
+			if (dialog.id == id):
 				id += 1
-			else:
-				break
-	else:
-		for d in self.mdsdata.dialogs:
-			if (d.id == id):
-				push_error("Dialog with this id already exists!")
-				return
-	var dialog := MDSTypes.Dialog.new(id, alias)
-	self.mdsdata.dialogs.append(dialog)
-	return dialog
+	var new_dialog := MDSTypes.Dialog.new(id, alias)
+	self.mdsdata.dialogs.append(new_dialog)
+	return new_dialog
 
 # Sentences
 func create_sentence(
 		dialog: MDSTypes.Dialog,
-		char_alias: String, emotion_alias: String, text: String
+		character_id: int, emotion_id: int, text: String
 	) -> MDSTypes.Sentence:
-	# TODO: [eb] Search if char_alias exists/emot_al exist or else it can break!
-	var sentence := MDSTypes.Sentence.new(char_alias, emotion_alias, text)
+	var sentence := MDSTypes.Sentence.new(character_id, emotion_id, text)
 	dialog.sentences.append(sentence)
 	return sentence
 
 func create_sentence_empty(dialog: MDSTypes.Dialog) -> MDSTypes.Sentence:
-	return self.create_sentence(dialog, "", "", "")
+	return self.create_sentence(dialog, -1, -1, "")
 
 func update_sentence(
 		sentence: MDSTypes.Sentence,
-		char_alias: String,
-		emotion: String,
-		text: String
+		character_id: int,
+		emotion_id  : int,
+		text        : String
 		) -> void:
 	
-	sentence.update(char_alias, emotion, text)
+	sentence.update(character_id, emotion_id, text)

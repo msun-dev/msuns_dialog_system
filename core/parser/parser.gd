@@ -61,8 +61,8 @@ func parse_data(filepath: String) -> MDSTypes.MDSData:
 		for sentence in sentences:
 			var sentence_data: MDSTypes.Sentence = generator.create_sentence(
 				dialog_data,
-				get_data(sentence, "char_alias", ""),
-				get_data(sentence, "emotion_alias", ""),
+				get_data(sentence, "character_id", -1),
+				get_data(sentence, "emotion_id", -1),
 				get_data(sentence, "text", "")
 			)
 		#for sentence

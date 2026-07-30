@@ -21,9 +21,9 @@ class MDSData:
 	
 	# Characters	
 	func get_character_by_id(id: int) -> Character: # TODO: [t]
-		for c in self.characters:
-			if (c.id == id):
-				return c
+		for character in self.characters:
+			if (character.id == id):
+				return character
 		return null
 	
 	func get_character_by_alias(alias: String) -> Character: # TODO: [t]
@@ -34,18 +34,6 @@ class MDSData:
 	
 	func get_characters() -> Array[Character]:
 		return self.characters
-	
-	func get_characters_in_dialog(id: int) -> Array[Character]: # TODO: [t]
-		var c: Array[Character] = []
-		var d: Dialog = self.get_dialog_by_id(id)
-		var cas: Array[StringName] = []
-		for s in d.sentences:
-			var ca: String = s.char_alias 
-			if (ca not in cas):
-				cas.append(s)
-		for a in cas:
-			c.append(self.get)
-		return c
 	
 	func get_voice_aliases() -> Array[StringName]:
 		var voice_aliases: Array[StringName] = []
@@ -58,39 +46,27 @@ class MDSData:
 		return self.dialogs
 	
 	func get_dialog_by_id(id: int) -> Dialog:
-		for d in self.dialogs:
-			if (d.id == id):
-				return d
-		return null
-	
-	func get_dialog_by_alias(alias: String) -> Dialog:
-		for d in self.dialogs:
-			if (d.alias == alias):
-				return d
+		for dialog in self.dialogs:
+			if (dialog.id == id):
+				return dialog
 		return null
 		#var i: int = self.dialogs.find_custom(
 			#(func(alias, dialog): return dialog if dialog.alias == alias else null).bind(alias)
 		#)
 		#return self.dialogs[i]
-
-	func get_available_dialog_ids() -> Array[int]: # TODO: [t]
-		var ids: Array[int] = []
-		for d in dialogs:
-			ids.append(d.get_id())
-		return ids
 	
 	# Utils
 	func to_dict() -> Dictionary:
-		var cs: Array[Dictionary] = []
-		for c in self.characters: cs.append(c.to_dict())
-		var ds: Array[Dictionary] = []
-		for d in self.dialogs: ds.append(d.to_dict())
-		var dict: Dictionary = {
+		var characters: Array[Dictionary] = []
+		for character in self.characters: characters.append(character.to_dict())
+		var dialogs: Array[Dictionary] = []
+		for dialog in self.dialogs: dialogs.append(dialog.to_dict())
+		var dictionary: Dictionary = {
 			"name"      : self.name,
-			"characters": cs,
-			"dialogs"   : ds
+			"characters": characters,
+			"dialogs"   : dialogs
 		}
-		return dict
+		return dictionary
 
 	func print_data() -> void:
 		print(JSON.stringify(self.to_dict(), "\t"))
@@ -100,18 +76,24 @@ class Character:
 	var alias   : String
 	var emotions: Array[Emotion]
 	
-	func _init(a: String = "", id: int = -1) -> void:
+	func _init(id: int, alias: String = "") -> void:
 		self.id       = id;
-		self.alias    = a
 		self.emotions = []
+		self.update(alias)
 	
 	func update(alias: String) -> void:
 		self.alias = alias
 	
-	func get_emotion(alias: String) -> Emotion:
-		for e in self.emotions:
-			if (e.alias == alias):
-				return e
+	func get_emotion_by_id(id: int) -> Emotion:
+		for emotion in self.emotions:
+			if (emotion.id == id):
+				return emotion
+		return null
+	
+	func get_emotion_by_alias(alias: String) -> Emotion:
+		for emotion in self.emotions:
+			if (emotion.alias == alias):
+				return emotion
 		return null
 	
 	func get_voices() -> Array[StringName]:
@@ -134,31 +116,35 @@ class Character:
 		return dictionary
 	
 class Emotion:
+	var id: int
 	var alias: String
-	var voice: String # path
+	var voice: String
 	var speech_delay: float 
-	var image: String # path
-	var font : String # path
+	var image: String
+	var font : String
 	
 	var voice_data: AudioStream 
 	var image_data: ImageTexture
 	var  font_data: FontFile
 	
 	func _init(
-			alias: String = "New Emotion",
-			voice: String = "voice_path",
-			speech_delay: float = 0.25,
-			image: String = "image_path",
-			font : String = "font_path"
+			id: int,
+			alias: String = "",
+			voice: String = "",
+			speech_delay: float = -0.1,
+			image: String = "",
+			font: String = ""
 		) -> void:
+		self.id = id
 		update(alias, voice, speech_delay, image, font)
 
-	func update(alias: String,
-				voice: String,
-				speech_delay: float,
-				image: String,
-				font: String
-			) -> void:
+	func update(
+			alias: String,
+			voice: String,
+			speech_delay: float,
+			image: String,
+			font: String
+		) -> void:
 		self.alias = alias
 		self.voice = voice
 		self.speech_delay = speech_delay
@@ -166,21 +152,22 @@ class Emotion:
 		self.font  = font
 
 	func to_dict() -> Dictionary:
-		var dict: Dictionary = {
+		var dictionary: Dictionary = {
+			"id": self.id,
 			"alias": self.alias,
 			"voice": self.voice,
 			"speech_delay": self.speech_delay,
 			"image": self.image,
 			"font" : self.font
 		}
-		return dict
+		return dictionary
 		
 class Dialog:
 	var id		 : int
 	var alias	 : String
 	var sentences: Array[Sentence]
 	
-	func _init(id: int = -1, alias: String = "") -> void:
+	func _init(id: int, alias: String = "") -> void:
 		self.id		  = id
 		self.alias	  = alias
 		self.sentences = []
@@ -209,29 +196,29 @@ class Dialog:
 		return dictionary
 
 class Sentence:
-	var char_alias   : String
-	var emotion_alias: String
-	var text         : String
+	var character_id: int
+	var emotion_id  : int
+	var text        : String
 
-	func _init(char_alias: String = "character alias", 
-			   emotion_alias: String = "emotion alias",
-			   text: String = "Hello, World!"
-			) -> void:
-		update(char_alias, emotion_alias, text)
+	func _init(
+			character_id: int = -1,
+			emotion_id  : int = -1,
+			text        : String = ""
+		) -> void:
+		update(character_id, emotion_id, text)
 	
-	func update(char_alias: String, emotion_alias: String, text: String) -> void:
-		self.char_alias    = char_alias
-		self.emotion_alias = emotion_alias
-		self.text          = text
+	func update(character_id: int, emotion_id: int, text: String) -> void:
+		self.character_id = character_id
+		self.emotion_id   = emotion_id
+		self.text         = text
 	
 	func get_text() -> String:
 		return text
 	
 	func to_dict() -> Dictionary:
-		var dict: Dictionary = {
-			"char_alias"   : self.char_alias,
-			"emotion_alias": self.emotion_alias,
-			"text"         : self.text
+		var dictionary: Dictionary = {
+			"character_id": self.character_id,
+			"emotion_id"  : self.emotion_id,
+			"text"        : self.text
 		}
-		return dict
-	
+		return dictionary

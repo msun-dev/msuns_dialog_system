@@ -55,31 +55,25 @@ func test_generator() -> void:
 	)
 	
 	# Dialog
-	var dialog: MDSTypes.Dialog = generator.create_dialog("New Arrival", 0)
+	var dialog: MDSTypes.Dialog = generator.create_dialog("New Arrival")
 	var sentence: MDSTypes.Sentence = generator.create_sentence_empty(dialog)
 	generator.update_sentence(
-		sentence, "Barney", "happy-1", 
-		"What's poppin' gamer"
+		sentence, 0, 0, "What's poppin' gamer"
 	)
 	generator.create_sentence(
-		dialog, "Barney", "happy-2",
-		"How does life lifing?"
+		dialog, 0, 1, "How does life lifing?"
 	)
 	generator.create_sentence(
-		dialog, "Barney", "happy-1",
-		"Is sometime sometimesing?"
+		dialog, 0, 0, "Is sometime sometimesing?"
 	)
 	generator.create_sentence(
-		dialog, "Reimu", "Drunk",
-		"Huh?"
+		dialog, 1, 0, "Huh?"
 	)
 	generator.create_sentence(
-		dialog, "Reimu", "Vomit",
-		"*vomits*"
+		dialog, 1, 1, "*vomits*"
 	)
 	generator.create_sentence(
-		dialog, "Reimu", "Post-vomit",
-		"Bleh. Now I feel better. Anyways, what we were talking about?"
+		dialog, 1, 2, "Bleh. Now I feel better. Anyways, what we were talking about?"
 	)
 	
 	# Output

@@ -143,10 +143,10 @@ func set_sentence(sentence_index: int) -> void:
 	self.cur_sentence = next_sentence
 	self.state = self.States.PLAYING
 			
-	var cur_char_alias: StringName = cur_sentence.char_alias
-	var cur_char: MDSTypes.Character = mds_data.get_character_by_alias(cur_char_alias)
-	var cur_emotion_alias: StringName = cur_sentence.emotion_alias
-	var cur_emotion: MDSTypes.Emotion = cur_char.get_emotion(cur_emotion_alias)
+	var cur_char_id: int = cur_sentence.character_id
+	var cur_char: MDSTypes.Character = mds_data.get_character_by_id(cur_char_id)
+	var cur_emotion_id: int = cur_sentence.emotion_id
+	var cur_emotion: MDSTypes.Emotion = cur_char.get_emotion_by_id(cur_emotion_id)
 	
 	# TODO: [?] Ifs
 	if (cur_emotion.image_data):
