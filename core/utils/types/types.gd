@@ -1,8 +1,6 @@
 class_name MDSTypes
 
 # TODO: [e] Bbcode support
-# TODO: [be] Remove "Characters" and "Dialogs" classes and move methods to MDSData
-# TODO: [be] Renames: character -> entity, emotion -> variation
 
 class MDSData:
 	var   name      : String
@@ -20,7 +18,6 @@ class MDSData:
 	
 	func get_name() -> String:
 		return self.name
-	
 	
 	# Characters	
 	func get_character_by_id(id: int) -> Character: # TODO: [t]
@@ -56,7 +53,6 @@ class MDSData:
 			voice_aliases.append(character.get_voices())
 		return voice_aliases
 	
-	
 	# Dialogs
 	func get_dialogs() -> Array[Dialog]:
 		return self.dialogs
@@ -72,7 +68,6 @@ class MDSData:
 			if (d.alias == alias):
 				return d
 		return null
-		#
 		#var i: int = self.dialogs.find_custom(
 			#(func(alias, dialog): return dialog if dialog.alias == alias else null).bind(alias)
 		#)
@@ -144,6 +139,10 @@ class Emotion:
 	var speed: float 
 	var image: String # path
 	var font : String # path
+	
+	var voice_data: AudioStream 
+	var image_data: ImageTexture
+	var  font_data: FontFile
 	
 	func _init(
 			alias: String = "New Emotion",
@@ -225,6 +224,9 @@ class Sentence:
 		self.emotion_alias = _emotion_alias
 		self.text          = _text
 	
+	func get_text() -> String:
+		return text
+	
 	func to_dict() -> Dictionary:
 		var dict: Dictionary = {
 			"char_alias"   : self.char_alias,
@@ -232,3 +234,4 @@ class Sentence:
 			"text"         : self.text
 		}
 		return dict
+	

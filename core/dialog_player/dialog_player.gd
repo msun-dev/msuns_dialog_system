@@ -1,81 +1,193 @@
 class_name MDSDialogPlayer extends CanvasLayer
 
+# TODO: [c] Show/hide proceed on waiting state
+# TODO: [c] Skip sentence animation + spam protection
+# TODO: [e] Optimization in loaded character: duplicates
+
+@export var background: TextureRect
+@export var proceed_texture: TextureRect
+@export var animations: AnimationPlayer
+
 @export var textwindow: RichTextLabel
 @export var avatar: TextureRect
 @export var cooldown: Timer
-@export var animations: AnimationPlayer
+@export var audio_player: AudioStreamPlayer
 
-@export_category("Audio trigger parameters")
-@export var audible_chars: Array[String]
+@export_category("Playing Parameters")
+@export var proceed_actions: Array[StringName]
+@export var audible_chars: StringName
 
 enum States {
-	NULL,
-	PLAYING,
-	WAITING,
+	READY,   # nothing is happening. (before and after playing dialog)
+	PLAYING, # playing sentence
+	WAITING, # waiting for the input
+	PAUSED,  # paused by managers
+	ERROR,   # Something went wrong
 }
 
-var state: States = self.States.NULL
 var manager: MDSDialogManager
 var manager_signalbus: MDSManagerSignalBus
-var current_dialog: MDSTypes.Dialog = null
-var current_sentence: MDSTypes.Sentence = null
-var current_voice: Node = null
+var state: States = self.States.READY
+
+var mds_data: MDSTypes.MDSData = null
+var cur_dialog: MDSTypes.Dialog = null
+var cur_dialog_id: int = -1
+var cur_sentence: MDSTypes.Sentence = null
+var cur_sentence_index: int = -1
 
 func _ready() -> void:
+	if (self.background.get_texture().is_class("PlaceholderTexture2D")):
+		self.background.set_texture(null)
+	if (self.proceed_texture.get_texture().is_class("PlaceholderTexture2D")):
+		self.proceed_texture.set_texture(null)
+	if (self.avatar.get_texture().is_class("PlaceholderTexture2D")):
+		self.avatar.set_texture(null)
 	self.hide()
+	
+func _input(event: InputEvent) -> void:
+	if (self.state != States.WAITING):
+		return
+	# TODO: [?????] Refractor
+	
+	for a in proceed_actions:
+		if (Input.is_action_just_pressed(a, false)):
+			self.set_next_sentence()
 
 func _process(delta: float) -> void:
 	match self.state:
-		self.States.NULL:
+		self.States.READY:
 			pass
 		self.States.PLAYING:
-			_process_text()
-		self.States.WAITING:
-			# TODO: [c] Implement
-			#show proceed sprite (if any)
-			# TODO: [c] If last sentence
-			#fire signal when finished
+			_process_text()	
+		self.States.PAUSED:
 			pass
 	
 func _process_text() -> void:
-	# TODO: Text process
 	if (!self.cooldown.is_stopped()): 
 		return
 	self.textwindow.visible_characters += 1
 	self.cooldown.start()
-	if (self.textwindow.visible_characters == self.current_sentence.get_text().length()):
+	if (self.textwindow.visible_characters == self.cur_sentence.get_text().length()):
+		self.proceed_texture.show()
 		self.state = self.States.WAITING
-	if self.current_sentence.get_text()[self.textwindow.get_visible_characters() - 1] in audible_chars:
-		#current_voice.trigger()
-		pass
+	if self.audible_chars.is_empty():
+		audio_player.play()
+	else:
+		if self.cur_sentence.get_text()[
+				self.textwindow.get_visible_characters() - 1
+			].to_lower() in audible_chars:
+			audio_player.play()
 
-func set_dialog(dialog: MDSTypes.Dialog) -> void:
-	current_dialog = dialog
-	current_sentence = current_dialog.get_first_sentence()
-	self.textwindow.set_text(self.current_sentence.get_text())
+func load_mds_data(data: MDSTypes.MDSData) -> void:
+	self.mds_data = data
+	self.load_characters()
+
+func load_characters() -> void:
+	# TODO: [c] Preload all characters in dialog file
+	# TODO: [e] Refractor this shit
+	for c in mds_data.characters:
+		for e in c.emotions:
+			# Avatar
+			var i: Image = Image.load_from_file(e.image)
+			if (!i):
+				push_error(
+					"Couldn't load avatar image for emotion ", e.alias,
+					", character ", c.alias,
+					"! Setting empty value"
+				)
+				e.image_data = null
+			
+			var it: ImageTexture = ImageTexture.create_from_image(i)
+			if (!it):
+				push_error(
+					"Couldn't create ImageText for emotion ", e.alias,
+					", character ", c.alias,
+					"!"
+				)
+				it = null
+			e.image_data = it
+			# Voice
+			var v: AudioStream = null
+			var sample_path = e.voice
+			match sample_path.get_extension():
+				"wav":
+					v = AudioStreamWAV.load_from_file(sample_path)
+				"mp3":
+					v = AudioStreamMP3.load_from_file(sample_path)
+				"ogg":
+					v = AudioStreamOggVorbis.load_from_file(sample_path)
+				_:
+					printerr("No way this extension is here! (%s)" % [sample_path])
+				#stream = load(sample_path)
+			e.voice_data = v
+			# Font
+			var f: FontFile = null
+			f = load(e.font)
+			if (!f):
+				push_error(
+					"Couldn't load font file for character ", c.alias,
+					", emotion ", e.alias, "!"
+				)
+			e.font_data = f
+		# for e in c.emotions
+	# for c in cs
+
+func set_sentence(sentence_index: int) -> void:
+	var next_sentence: MDSTypes.Sentence = cur_dialog.sentences.get(cur_sentence_index)
+	if (!next_sentence):
+		self.stop_dialog()
+		self.state = self.States.READY
+		# TODO: [c] throw dialog stopped to manager
+		return
+	
+	self.cur_sentence = next_sentence
+	self.state = self.States.PLAYING
+			
+	var cur_char_alias: StringName = cur_sentence.char_alias
+	var cur_char: MDSTypes.Character = mds_data.get_character_by_alias(cur_char_alias)
+	var cur_emotion_alias: StringName = cur_sentence.emotion_alias
+	var cur_emotion: MDSTypes.Emotion = cur_char.get_emotion(cur_emotion_alias)
+	
+	# TODO: [?] Ifs
+	if (cur_emotion.image_data):
+		self.avatar.set_texture(cur_emotion.image_data)
+	if (cur_emotion.font_data):
+		self.textwindow.push_font(cur_emotion.font_data)
+	self.textwindow.set_text(self.cur_sentence.get_text())
 	self.textwindow.set_visible_characters(0)
-	# TODO: Characters setup
-	#self.set_character()
-	#for voice in self.current_dialog.get_voices():
+	if (cur_emotion.voice_data):
+		self.audio_player.set_stream(cur_emotion.voice_data)
+	self.cooldown.set_wait_time(cur_emotion.speed)	
+	
+func set_next_sentence() -> void:
+	self.cur_sentence_index += 1
+	self.set_sentence(self.cur_sentence_index)
+
+# Flow controls
+func clear() -> void: 
+	# TODO: [e]
 	pass
-	#for every voice in get_voices()
-	#	instance audioplayer	
-
-func set_character() -> void:
-	# TODO: [e] Own timer since in-built can be affected by engine time
-	self.cooldown.set_wait_time(0.001)
-
-func clear() -> void:
-	pass
-
+	
+func set_dialog_by_id(id: int) -> void:
+	# TODO: [b] Error checks
+	var d: MDSTypes.Dialog = mds_data.get_dialog_by_id(id)
+	if (d):
+		cur_dialog_id = d.id
+		cur_dialog = d
+		cur_sentence_index = 0
+		set_sentence(cur_sentence_index)
+		
 func play_dialog() -> void:
-	self.set_character()
 	self.show()
 	self.animations.play("appear")
 	await self.animations.animation_finished
 	self.state = States.PLAYING
 
 func stop_dialog() -> void:
-	self.state == States.NULL
-	await self.animations.play("disappear")
+	self.state == States.READY
+	self.animations.play("disappear")
+	await self.animations.animation_finished
 	self.hide()
+
+func skip_dialog() -> void: # TODO: [c] Implement
+	pass

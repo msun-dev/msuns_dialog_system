@@ -1,7 +1,5 @@
 class_name MDSParser
 
-# TODO: [ce] Refractor variable names
-
 var generator: MDSGenerator = MDSGenerator.new()
 
 func _init() -> void:

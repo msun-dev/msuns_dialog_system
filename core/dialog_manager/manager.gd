@@ -1,62 +1,58 @@
 class_name MDSDialogManager extends Node
 
-# TODO: [eb] Shorten classnames: MDSDialogPlayer -> MDSPlayer, Dialogmanager -> Manager
-# TODO: [ce] Loading by file
+# TODO: [c] Hotswap dialogplayer styles
 
 @export var SignalBus: MDSManagerSignalBus
-@export var DialogPlayer: MDSDialogPlayer
+@export var DialogPlayerScene: PackedScene
 
+var DialogPlayer: MDSDialogPlayer
 var parser: MDSParser 
-var data  : MDSTypes.MDSData
 
 func _init() -> void:	
 	parser = MDSParser.new()
-	data    = null
 
 func _ready() -> void:
 	if SignalBus == null:
 		push_error("There is no SignalBus! Give it back!")
-	if DialogPlayer == null:
+	if DialogPlayerScene == null:
 		push_error("There is no DialogPlayer! Give it back!")
-
-	DialogPlayer.manager = self
-	DialogPlayer.manager_signalbus = SignalBus
 	
-	#data = parser.parse_data(data_file)
-	
-#region SETUP_FUNCTIONS
+	DialogPlayer = DialogPlayerScene.instantiate()
+	self.add_child(DialogPlayer)
+	self.DialogPlayer.manager = self
+	self.DialogPlayer.manager_signalbus = SignalBus
 
+func load_data(filepath: String) -> void:
+	# TODO: [e] Check if errors after parsing
+	var data: MDSTypes.MDSData = parser.parse_data(filepath)
+	self.DialogPlayer.load_mds_data(data)
+	
+# Player controls
 func set_layer(v: int) -> void:
-	DialogPlayer.set_layer(v)
+	self.DialogPlayer.set_layer(v)
 
-#endregion
-
-#region PLAYER_CONTROLS
-
-func clear_dialog() -> void:
-	DialogPlayer.clear()
-	pass
-
-func play_dialog(id: int) -> void:
+func set_dialog(id: int) -> void:
 	if (DialogPlayer.state == DialogPlayer.States.PLAYING):
+		# TODO: [e] Bool overwrite to hot-swap dialog on the run (for set and play method also)
 		printerr("Dialog is already playing, doing nothing")
 		return
-	DialogPlayer.set_dialog(data.get_dialog(id))
-	DialogPlayer.play_dialog()
-	pass
+	self.DialogPlayer.set_dialog_by_id(id)
 
-func dialof_pause() -> void: # TODO:
-	DialogPlayer.set_process(false)
+func play_dialog() -> void:
+	self.DialogPlayer.play_dialog()
+
+func set_and_play_dialog(id: int) -> void:
+	self.set_dialog(id)
+	self.play_dialog()
+
+func clear_dialog() -> void:
+	self.DialogPlayer.clear()
+
+func dialog_pause() -> void:
+	self.DialogPlayer.set_process(false)
 
 func dialog_resume() -> void:
-	DialogPlayer.set_process(true)
+	self.DialogPlayer.set_process(true)
 
-func dialog_stop() -> void: # TODO:
-	pass
-
-func dialog_skip() -> void: # TODO:
-	pass
-
-func load_dialog(filepath: String) -> void:
-	# TODO:
-	data = parser.parse_data(filepath)
+func dialog_skip() -> void:
+	DialogPlayer.skip_dialog()
