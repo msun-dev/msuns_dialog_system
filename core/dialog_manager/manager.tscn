@@ -1,9 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://cpkcwijyokk5b"]
+[gd_scene load_steps=4 format=3 uid="uid://cpkcwijyokk5b"]
 
 [ext_resource type="Script" uid="uid://d2wlc44lpltbd" path="res://addons/mds/core/dialog_manager/manager.gd" id="1_jrxym"]
 [ext_resource type="Script" uid="uid://kf18xbpbwufn" path="res://addons/mds/core/dialog_manager/signal_bus.gd" id="1_wx838"]
 [ext_resource type="PackedScene" uid="uid://pnailvq5466y" path="res://addons/mds/examples/1/dialogs_data/dialog_player.tscn" id="2_opk5f"]
-[ext_resource type="PackedScene" uid="uid://pilyhdutfl02" path="res://addons/mds/core/dialog_player/dialog_player.tscn" id="3_1rcvc"]
 
 [node name="DialogManager" type="Node" node_paths=PackedStringArray("SignalBus")]
 script = ExtResource("1_jrxym")
@@ -12,6 +11,3 @@ DialogPlayerScene = ExtResource("2_opk5f")
 
 [node name="SignalBus" type="Node" parent="."]
 script = ExtResource("1_wx838")
-
-[node name="DialogPlayer" parent="." instance=ExtResource("3_1rcvc")]
-proceed_actions = Array[StringName]([&"ui_accept"])
