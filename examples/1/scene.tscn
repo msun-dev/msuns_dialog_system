@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://6wlnas5ycamp"]
+
+[ext_resource type="Script" uid="uid://0wofhwlgy0uh" path="res://addons/mds/examples/1/scene.gd" id="1_q48yr"]
+
+[node name="Scene" type="Node"]
+script = ExtResource("1_q48yr")

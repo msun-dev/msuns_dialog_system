@@ -1,0 +1,47 @@
+{
+	"filename": "new_dialog_data",
+	"characters": [
+		{
+			"alias": "Barney",
+			"emotions": [
+				{
+					"alias": "Happy",
+					"voice": "path_voice",
+					"speed": 0.1,
+					"image": "path_image",
+					"font": "path_font"
+				}
+			]
+		},
+		{
+			"alias": "Reimu",
+			"emotions": [
+				{
+					"alias": "Drunk",
+					"voice": "path_voice",
+					"speed": 0.5,
+					"image": "path_image",
+					"font": "path_font"
+				}
+			]
+		}
+	],
+	"dialogs": [
+		{
+			"id": 0,
+			"alias": "New Arrival",
+			"sentences": [
+				{
+					"char_alias": "Barney",
+					"emotion_alias": "Happy",
+					"text": "What's poppin' gamer"
+				},
+				{
+					"char_alias": "Reimu",
+					"emotion_alias": "Drunk",
+					"text": "Games are not gaming, you feel me?"
+				}
+			]
+		}
+	]
+}

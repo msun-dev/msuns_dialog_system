@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://pnailvq5466y"]
+
+[ext_resource type="PackedScene" uid="uid://pilyhdutfl02" path="res://addons/mds/core/dialog_player/dialog_player.tscn" id="1_dax8o"]
+
+[node name="DialogPlayer" instance=ExtResource("1_dax8o")]
+proceed_actions = Array[StringName]([&"ui_accept"])
+audible_chars = &"aeiouy"
+
+[node name="Avatar" parent="Container" index="2"]
+offset_left = -440.0
+offset_top = 132.0
+offset_right = -312.0
+offset_bottom = 260.0
