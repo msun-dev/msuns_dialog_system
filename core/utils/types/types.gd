@@ -153,17 +153,17 @@ class Emotion:
 		) -> void:
 		update(alias, voice, speed, image, font)
 
-	func update(_alias: String,
-				_voice: String,
-				_speed: float,
-				_image: String,
-				_font: String
+	func update(alias: String,
+				voice: String,
+				speed: float,
+				image: String,
+				font: String
 			) -> void:
-		self.alias = _alias
-		self.voice = _voice
-		self.speed = _speed
-		self.image = _image
-		self.font  = _font
+		self.alias = alias
+		self.voice = voice
+		self.speed = speed
+		self.image = image
+		self.font  = font
 
 	func to_dict() -> Dictionary:
 		var dict: Dictionary = {
@@ -213,16 +213,16 @@ class Sentence:
 	var emotion_alias: String
 	var text         : String
 
-	func _init(_char_alias: String = "character alias", 
-			   _emotion_alias: String = "emotion alias",
-			   _text: String = "Hello, World!"
+	func _init(char_alias: String = "character alias", 
+			   emotion_alias: String = "emotion alias",
+			   text: String = "Hello, World!"
 			) -> void:
-		update(_char_alias, _emotion_alias, _text)
+		update(char_alias, emotion_alias, text)
 	
-	func update(_char_alias: String, _emotion_alias: String, _text: String) -> void:
-		self.char_alias    = _char_alias
-		self.emotion_alias = _emotion_alias
-		self.text          = _text
+	func update(char_alias: String, emotion_alias: String, text: String) -> void:
+		self.char_alias    = char_alias
+		self.emotion_alias = emotion_alias
+		self.text          = text
 	
 	func get_text() -> String:
 		return text
