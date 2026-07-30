@@ -44,7 +44,7 @@ func parse_data(filepath: String) -> MDSTypes.MDSData:
 				char_data,
 				get_data(emotion, "alias", ""),
 				get_data(emotion, "voice", ""),
-				get_data(emotion, "speed", 0.0),
+				get_data(emotion, "speech_delay", 0.0),
 				get_data(emotion, "image", ""),
 				get_data(emotion, "font", "")
 			)

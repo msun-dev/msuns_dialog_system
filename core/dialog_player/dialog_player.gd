@@ -157,7 +157,7 @@ func set_sentence(sentence_index: int) -> void:
 	self.textwindow.set_visible_characters(0)
 	if (cur_emotion.voice_data):
 		self.audio_player.set_stream(cur_emotion.voice_data)
-	self.cooldown.set_wait_time(cur_emotion.speed)	
+	self.cooldown.set_wait_time(cur_emotion.speech_delay)	
 	
 func set_next_sentence() -> void:
 	self.cur_sentence_index += 1

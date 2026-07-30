@@ -136,7 +136,7 @@ class Character:
 class Emotion:
 	var alias: String
 	var voice: String # path
-	var speed: float 
+	var speech_delay: float 
 	var image: String # path
 	var font : String # path
 	
@@ -147,21 +147,21 @@ class Emotion:
 	func _init(
 			alias: String = "New Emotion",
 			voice: String = "voice_path",
-			speed: float = 0.25,
+			speech_delay: float = 0.25,
 			image: String = "image_path",
 			font : String = "font_path"
 		) -> void:
-		update(alias, voice, speed, image, font)
+		update(alias, voice, speech_delay, image, font)
 
 	func update(alias: String,
 				voice: String,
-				speed: float,
+				speech_delay: float,
 				image: String,
 				font: String
 			) -> void:
 		self.alias = alias
 		self.voice = voice
-		self.speed = speed
+		self.speech_delay = speech_delay
 		self.image = image
 		self.font  = font
 
@@ -169,7 +169,7 @@ class Emotion:
 		var dict: Dictionary = {
 			"alias": self.alias,
 			"voice": self.voice,
-			"speed": self.speed,
+			"speech_delay": self.speech_delay,
 			"image": self.image,
 			"font" : self.font
 		}
