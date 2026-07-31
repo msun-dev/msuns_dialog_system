@@ -193,6 +193,3 @@ func stop_dialog() -> void:
 	self.animations.play("disappear")
 	await self.animations.animation_finished
 	self.hide()
-
-func skip_dialog() -> void: # TODO: [c] Implement
-	pass

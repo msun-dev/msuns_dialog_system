@@ -55,4 +55,4 @@ func dialog_resume() -> void:
 	self.DialogPlayer.set_process(true)
 
 func dialog_skip() -> void:
-	DialogPlayer.skip_dialog()
+	DialogPlayer.stop_dialog()
