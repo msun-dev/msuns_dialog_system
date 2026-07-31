@@ -4,8 +4,6 @@
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_eghhe"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_i1rgi"]
-
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_dea8t"]
 size = Vector2(128, 128)
 
@@ -18,6 +16,213 @@ cache/0/16/0/descent = 0.0
 cache/0/16/0/underline_position = 0.0
 cache/0/16/0/underline_thickness = 0.0
 cache/0/16/0/scale = 1.0
+cache/0/17/0/ascent = 0.0
+cache/0/17/0/descent = 0.0
+cache/0/17/0/underline_position = 0.0
+cache/0/17/0/underline_thickness = 0.0
+cache/0/17/0/scale = 1.0
+cache/0/18/0/ascent = 0.0
+cache/0/18/0/descent = 0.0
+cache/0/18/0/underline_position = 0.0
+cache/0/18/0/underline_thickness = 0.0
+cache/0/18/0/scale = 1.0
+cache/0/19/0/ascent = 0.0
+cache/0/19/0/descent = 0.0
+cache/0/19/0/underline_position = 0.0
+cache/0/19/0/underline_thickness = 0.0
+cache/0/19/0/scale = 1.0
+cache/0/20/0/ascent = 0.0
+cache/0/20/0/descent = 0.0
+cache/0/20/0/underline_position = 0.0
+cache/0/20/0/underline_thickness = 0.0
+cache/0/20/0/scale = 1.0
+cache/0/21/0/ascent = 0.0
+cache/0/21/0/descent = 0.0
+cache/0/21/0/underline_position = 0.0
+cache/0/21/0/underline_thickness = 0.0
+cache/0/21/0/scale = 1.0
+cache/0/22/0/ascent = 0.0
+cache/0/22/0/descent = 0.0
+cache/0/22/0/underline_position = 0.0
+cache/0/22/0/underline_thickness = 0.0
+cache/0/22/0/scale = 1.0
+cache/0/23/0/ascent = 0.0
+cache/0/23/0/descent = 0.0
+cache/0/23/0/underline_position = 0.0
+cache/0/23/0/underline_thickness = 0.0
+cache/0/23/0/scale = 1.0
+cache/0/24/0/ascent = 0.0
+cache/0/24/0/descent = 0.0
+cache/0/24/0/underline_position = 0.0
+cache/0/24/0/underline_thickness = 0.0
+cache/0/24/0/scale = 1.0
+cache/0/41/0/ascent = 0.0
+cache/0/41/0/descent = 0.0
+cache/0/41/0/underline_position = 0.0
+cache/0/41/0/underline_thickness = 0.0
+cache/0/41/0/scale = 1.0
+cache/0/46/0/ascent = 0.0
+cache/0/46/0/descent = 0.0
+cache/0/46/0/underline_position = 0.0
+cache/0/46/0/underline_thickness = 0.0
+cache/0/46/0/scale = 1.0
+cache/0/66/0/ascent = 0.0
+cache/0/66/0/descent = 0.0
+cache/0/66/0/underline_position = 0.0
+cache/0/66/0/underline_thickness = 0.0
+cache/0/66/0/scale = 1.0
+cache/0/76/0/ascent = 0.0
+cache/0/76/0/descent = 0.0
+cache/0/76/0/underline_position = 0.0
+cache/0/76/0/underline_thickness = 0.0
+cache/0/76/0/scale = 1.0
+cache/0/81/0/ascent = 0.0
+cache/0/81/0/descent = 0.0
+cache/0/81/0/underline_position = 0.0
+cache/0/81/0/underline_thickness = 0.0
+cache/0/81/0/scale = 1.0
+cache/0/96/0/ascent = 0.0
+cache/0/96/0/descent = 0.0
+cache/0/96/0/underline_position = 0.0
+cache/0/96/0/underline_thickness = 0.0
+cache/0/96/0/scale = 1.0
+cache/0/101/0/ascent = 0.0
+cache/0/101/0/descent = 0.0
+cache/0/101/0/underline_position = 0.0
+cache/0/101/0/underline_thickness = 0.0
+cache/0/101/0/scale = 1.0
+cache/0/111/0/ascent = 0.0
+cache/0/111/0/descent = 0.0
+cache/0/111/0/underline_position = 0.0
+cache/0/111/0/underline_thickness = 0.0
+cache/0/111/0/scale = 1.0
+cache/0/126/0/ascent = 0.0
+cache/0/126/0/descent = 0.0
+cache/0/126/0/underline_position = 0.0
+cache/0/126/0/underline_thickness = 0.0
+cache/0/126/0/scale = 1.0
+cache/0/136/0/ascent = 0.0
+cache/0/136/0/descent = 0.0
+cache/0/136/0/underline_position = 0.0
+cache/0/136/0/underline_thickness = 0.0
+cache/0/136/0/scale = 1.0
+cache/0/146/0/ascent = 0.0
+cache/0/146/0/descent = 0.0
+cache/0/146/0/underline_position = 0.0
+cache/0/146/0/underline_thickness = 0.0
+cache/0/146/0/scale = 1.0
+cache/0/156/0/ascent = 0.0
+cache/0/156/0/descent = 0.0
+cache/0/156/0/underline_position = 0.0
+cache/0/156/0/underline_thickness = 0.0
+cache/0/156/0/scale = 1.0
+cache/0/166/0/ascent = 0.0
+cache/0/166/0/descent = 0.0
+cache/0/166/0/underline_position = 0.0
+cache/0/166/0/underline_thickness = 0.0
+cache/0/166/0/scale = 1.0
+cache/0/181/0/ascent = 0.0
+cache/0/181/0/descent = 0.0
+cache/0/181/0/underline_position = 0.0
+cache/0/181/0/underline_thickness = 0.0
+cache/0/181/0/scale = 1.0
+cache/0/191/0/ascent = 0.0
+cache/0/191/0/descent = 0.0
+cache/0/191/0/underline_position = 0.0
+cache/0/191/0/underline_thickness = 0.0
+cache/0/191/0/scale = 1.0
+cache/0/206/0/ascent = 0.0
+cache/0/206/0/descent = 0.0
+cache/0/206/0/underline_position = 0.0
+cache/0/206/0/underline_thickness = 0.0
+cache/0/206/0/scale = 1.0
+cache/0/211/0/ascent = 0.0
+cache/0/211/0/descent = 0.0
+cache/0/211/0/underline_position = 0.0
+cache/0/211/0/underline_thickness = 0.0
+cache/0/211/0/scale = 1.0
+cache/0/196/0/ascent = 0.0
+cache/0/196/0/descent = 0.0
+cache/0/196/0/underline_position = 0.0
+cache/0/196/0/underline_thickness = 0.0
+cache/0/196/0/scale = 1.0
+cache/0/186/0/ascent = 0.0
+cache/0/186/0/descent = 0.0
+cache/0/186/0/underline_position = 0.0
+cache/0/186/0/underline_thickness = 0.0
+cache/0/186/0/scale = 1.0
+cache/0/176/0/ascent = 0.0
+cache/0/176/0/descent = 0.0
+cache/0/176/0/underline_position = 0.0
+cache/0/176/0/underline_thickness = 0.0
+cache/0/176/0/scale = 1.0
+cache/0/161/0/ascent = 0.0
+cache/0/161/0/descent = 0.0
+cache/0/161/0/underline_position = 0.0
+cache/0/161/0/underline_thickness = 0.0
+cache/0/161/0/scale = 1.0
+cache/0/151/0/ascent = 0.0
+cache/0/151/0/descent = 0.0
+cache/0/151/0/underline_position = 0.0
+cache/0/151/0/underline_thickness = 0.0
+cache/0/151/0/scale = 1.0
+cache/0/131/0/ascent = 0.0
+cache/0/131/0/descent = 0.0
+cache/0/131/0/underline_position = 0.0
+cache/0/131/0/underline_thickness = 0.0
+cache/0/131/0/scale = 1.0
+cache/0/121/0/ascent = 0.0
+cache/0/121/0/descent = 0.0
+cache/0/121/0/underline_position = 0.0
+cache/0/121/0/underline_thickness = 0.0
+cache/0/121/0/scale = 1.0
+cache/0/106/0/ascent = 0.0
+cache/0/106/0/descent = 0.0
+cache/0/106/0/underline_position = 0.0
+cache/0/106/0/underline_thickness = 0.0
+cache/0/106/0/scale = 1.0
+cache/0/86/0/ascent = 0.0
+cache/0/86/0/descent = 0.0
+cache/0/86/0/underline_position = 0.0
+cache/0/86/0/underline_thickness = 0.0
+cache/0/86/0/scale = 1.0
+cache/0/61/0/ascent = 0.0
+cache/0/61/0/descent = 0.0
+cache/0/61/0/underline_position = 0.0
+cache/0/61/0/underline_thickness = 0.0
+cache/0/61/0/scale = 1.0
+cache/0/36/0/ascent = 0.0
+cache/0/36/0/descent = 0.0
+cache/0/36/0/underline_position = 0.0
+cache/0/36/0/underline_thickness = 0.0
+cache/0/36/0/scale = 1.0
+cache/0/31/0/ascent = 0.0
+cache/0/31/0/descent = 0.0
+cache/0/31/0/underline_position = 0.0
+cache/0/31/0/underline_thickness = 0.0
+cache/0/31/0/scale = 1.0
+cache/0/26/0/ascent = 0.0
+cache/0/26/0/descent = 0.0
+cache/0/26/0/underline_position = 0.0
+cache/0/26/0/underline_thickness = 0.0
+cache/0/26/0/scale = 1.0
+cache/0/1/0/ascent = 0.0
+cache/0/1/0/descent = 0.0
+cache/0/1/0/underline_position = 0.0
+cache/0/1/0/underline_thickness = 0.0
+cache/0/1/0/scale = 1.0
+cache/0/124/0/ascent = 0.0
+cache/0/124/0/descent = 0.0
+cache/0/124/0/underline_position = 0.0
+cache/0/124/0/underline_thickness = 0.0
+cache/0/124/0/scale = 1.0
+cache/0/48/0/ascent = 0.0
+cache/0/48/0/descent = 0.0
+cache/0/48/0/underline_position = 0.0
+cache/0/48/0/underline_thickness = 0.0
+cache/0/48/0/scale = 1.0
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_i1rgi"]
 
 [sub_resource type="Animation" id="Animation_eghhe"]
 resource_name = "appear"
@@ -26,7 +231,7 @@ step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Container:modulate")
+tracks/0/path = NodePath("SubViewportContainer:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -43,7 +248,7 @@ step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Container:modulate")
+tracks/0/path = NodePath("SubViewportContainer:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -59,74 +264,95 @@ _data = {
 &"disappear": SubResource("Animation_i1rgi")
 }
 
-[node name="DialogPlayer" type="CanvasLayer" node_paths=PackedStringArray("background", "proceed_texture", "animations", "textwindow", "avatar", "cooldown", "audio_player")]
+[node name="DialogPlayer" type="CanvasLayer" node_paths=PackedStringArray("container", "background", "proceed_texture", "animations", "textwindow", "avatar", "cooldown", "audio_player")]
 script = ExtResource("1_eghhe")
-background = NodePath("Container/DialogBackground")
-proceed_texture = NodePath("Container/ProceedTexture")
+container = NodePath("SubViewportContainer")
+background = NodePath("SubViewportContainer/SubViewport/Container/Background")
+proceed_texture = NodePath("SubViewportContainer/SubViewport/Container/MarginContainer/HBox/ProceedTexture")
 animations = NodePath("Animations")
-textwindow = NodePath("Container/Text")
-avatar = NodePath("Container/Avatar")
+textwindow = NodePath("SubViewportContainer/SubViewport/Container/MarginContainer/HBox/Text")
+avatar = NodePath("SubViewportContainer/SubViewport/Container/MarginContainer/HBox/Avatar")
 cooldown = NodePath("SpeechSpeed")
 audio_player = NodePath("SpeechPlayer")
 
-[node name="Container" type="Control" parent="."]
-modulate = Color(1, 1, 1, 0)
-layout_mode = 3
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+stretch = true
 
-[node name="DialogBackground" type="TextureRect" parent="Container"]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.1388889
-anchor_top = 0.54320985
-anchor_right = 0.8611111
-anchor_bottom = 0.9382716
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="Container" type="Control" parent="SubViewportContainer/SubViewport"]
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 128.0
+offset_top = -264.0
+offset_right = -128.0
+offset_bottom = -32.0
 grow_horizontal = 2
 grow_vertical = 0
+
+[node name="Background" type="TextureRect" parent="SubViewportContainer/SubViewport/Container"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = SubResource("PlaceholderTexture2D_eghhe")
 metadata/_edit_use_anchors_ = true
 
-[node name="ProceedTexture" type="TextureRect" parent="Container"]
+[node name="MarginContainer" type="MarginContainer" parent="SubViewportContainer/SubViewport/Container"]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.8194444
-anchor_top = 0.86419755
-anchor_right = 0.8541667
-anchor_bottom = 0.9259259
-texture = SubResource("PlaceholderTexture2D_i1rgi")
-metadata/_edit_use_anchors_ = true
-
-[node name="Avatar" type="TextureRect" parent="Container"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -352.0
-offset_top = 96.0
-offset_right = -224.0
-offset_bottom = 224.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBox" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Container/MarginContainer"]
+layout_mode = 2
+
+[node name="Avatar" type="TextureRect" parent="SubViewportContainer/SubViewport/Container/MarginContainer/HBox"]
+layout_mode = 2
 texture = SubResource("PlaceholderTexture2D_dea8t")
 stretch_mode = 3
 
-[node name="Text" type="RichTextLabel" parent="Container"]
-layout_mode = 0
-offset_left = 344.0
-offset_top = 368.0
-offset_right = 928.0
-offset_bottom = 592.0
+[node name="Separator1" type="VSeparator" parent="SubViewportContainer/SubViewport/Container/MarginContainer/HBox"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
+[node name="Text" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Container/MarginContainer/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_fonts/normal_font = SubResource("FontFile_eghhe")
 bbcode_enabled = true
 text = "pariatur adipisci et nihil odit dolores in dolorem veniam sapiente qui aut dolorem nemo quam et eos aliquam deleniti quisquam est eligendi eum qui aut blanditiis ut illum doloribus omnis laborum mollitia iste ex corrupti aut ab illo delectus et architecto rerum vel itaque voluptatibus ut accusamus autem sed aut pariatur voluptatem dolores et aut eligendi iusto asperiores quam consectetur nostrum aspernatur corporis et dolore similique aut et non quae dolore fugiat pariatur voluptas enim illo nulla rerum qui eaque sit at qui voluptatum dolorem quam quia voluptatem aperiam dolorem reiciendis qui quo rerum quas magni repellat aliquid iste rerum reprehenderit corporis excepturi itaque harum sed enim nostrum libero alias soluta necessitatibus odio neque debitis officiis vel quis rerum delectus quia nesciunt distinctio doloremque aut "
 scroll_active = false
 autowrap_mode = 2
+
+[node name="Separator2" type="VSeparator" parent="SubViewportContainer/SubViewport/Container/MarginContainer/HBox"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
+[node name="ProceedTexture" type="TextureRect" parent="SubViewportContainer/SubViewport/Container/MarginContainer/HBox"]
+layout_mode = 2
+texture = SubResource("PlaceholderTexture2D_i1rgi")
+metadata/_edit_use_anchors_ = true
 
 [node name="SpeechPlayer" type="AudioStreamPlayer" parent="."]
 max_polyphony = 10

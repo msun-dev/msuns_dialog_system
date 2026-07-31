@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d2wlc44lpltbd" path="res://addons/mds/core/dialog_manager/manager.gd" id="1_jrxym"]
 [ext_resource type="Script" uid="uid://kf18xbpbwufn" path="res://addons/mds/core/dialog_manager/signal_bus.gd" id="1_wx838"]
-[ext_resource type="PackedScene" uid="uid://pnailvq5466y" path="res://addons/mds/examples/1/dialogs_data/dialog_player.tscn" id="2_opk5f"]
+[ext_resource type="PackedScene" uid="uid://c6uunahvvuekw" path="res://addons/mds/examples/1/dialogs_data/dialog_player.tscn" id="2_opk5f"]
 
 [node name="DialogManager" type="Node" node_paths=PackedStringArray("SignalBus")]
 script = ExtResource("1_jrxym")

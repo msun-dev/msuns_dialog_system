@@ -4,6 +4,7 @@ class_name MDSDialogPlayer extends CanvasLayer
 # TODO: [c] Skip sentence animation + spam protection
 # TODO: [e] Optimization in loaded character: duplicates
 
+@export var container: SubViewportContainer
 @export var background: TextureRect
 @export var proceed_texture: TextureRect
 @export var animations: AnimationPlayer
@@ -42,6 +43,8 @@ func _ready() -> void:
 		self.proceed_texture.set_texture(null)
 	if (self.avatar.get_texture().is_class("PlaceholderTexture2D")):
 		self.avatar.set_texture(null)
+	self.container.set_modulate(Color(1, 1, 1, 0.0))
+	self.proceed_texture.set_modulate(Color(1, 1, 1, 0.0))
 	self.hide()
 	
 func _input(event: InputEvent) -> void:
@@ -51,6 +54,7 @@ func _input(event: InputEvent) -> void:
 	
 	for a in proceed_actions:
 		if (Input.is_action_just_pressed(a, false)):
+			self.proceed_texture.set_modulate(Color(1, 1, 1, 0.0))
 			self.set_next_sentence()
 
 func _process(delta: float) -> void:
@@ -68,7 +72,7 @@ func _process_text() -> void:
 	self.textwindow.visible_characters += 1
 	self.cooldown.start()
 	if (self.textwindow.visible_characters == self.cur_sentence.get_text().length()):
-		self.proceed_texture.show()
+		self.proceed_texture.set_modulate(Color(1, 1, 1, 1.0))
 		self.state = self.States.WAITING
 	if self.audible_chars.is_empty():
 		audio_player.play()
@@ -179,6 +183,7 @@ func set_dialog_by_id(id: int) -> void:
 		
 func play_dialog() -> void:
 	self.show()
+	self.container.set_visible(true)
 	self.animations.play("appear")
 	await self.animations.animation_finished
 	self.state = States.PLAYING
