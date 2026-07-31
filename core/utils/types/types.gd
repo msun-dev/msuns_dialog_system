@@ -29,13 +29,13 @@ class MDSData:
 		return self.base_path + ("/" if !self.base_path.ends_with("/") else "") + path
 	
 	# Characters	
-	func get_character_by_id(id: int) -> Character: # TODO: [t]
+	func get_character_by_id(id: int) -> Character:
 		for character in self.characters:
 			if (character.id == id):
 				return character
 		return null
 	
-	func get_character_by_alias(alias: String) -> Character: # TODO: [t]
+	func get_character_by_alias(alias: String) -> Character:
 		for character in self.characters:
 			if (character.alias == alias):
 				return character

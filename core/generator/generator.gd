@@ -35,7 +35,9 @@ func set_base_path(path: String) -> void:
 	mdsdata.set_base_path(path)
 
 # Characters
-func create_character(alias: String, id: int = -1) -> MDSTypes.Character:
+func create_character(
+		alias: String = "New Character", id: int = -1
+	) -> MDSTypes.Character:
 	# TODO: [t] Test
 	if (mdsdata.get_character_by_alias(alias)):
 		printerr("Character with this alias exists! Choose another!")
@@ -53,20 +55,17 @@ func create_character(alias: String, id: int = -1) -> MDSTypes.Character:
 	self.mdsdata.characters.append(character)
 	return character
 
-func create_character_empty() -> MDSTypes.Character:
-	return self.create_character("")
-
 func update_character(character: MDSTypes.Character, alias: String) -> void:
 	character.update(alias)
 
 # Emotions
 func create_emotion(
 			character: MDSTypes.Character,
-			alias: String,
-			voice: String,
-			speed: float,
-			image: String,
-			font : String
+			alias: String = "New Emotion",
+			voice: String = "voice path",
+			speed: float = 0.1,
+			image: String = "image path",
+			font : String = "font path"
 		) -> MDSTypes.Emotion:
 		var id := 0
 		for emotion in character.emotions:
@@ -75,9 +74,6 @@ func create_emotion(
 		var emotion := MDSTypes.Emotion.new(id, alias, voice, speed, image, font)
 		character.emotions.append(emotion)
 		return emotion
-
-func create_emotion_empty(character: MDSTypes.Character) -> MDSTypes.Emotion:
-	return self.create_emotion(character, "", "", 0, "", "")
 
 func update_emotion(
 		emotion: MDSTypes.Emotion, 
@@ -90,7 +86,9 @@ func update_emotion(
 	emotion.update(alias, voice, speech_delay, image, font)
 
 # Dialogs
-func create_dialog(alias: String, id: int = -1) -> MDSTypes.Dialog:
+func create_dialog(
+		alias: String = "New Dialog", id: int = -1
+	) -> MDSTypes.Dialog:
 	if (id == -1):
 		id = 0
 		for dialog in self.mdsdata.dialogs:
@@ -103,14 +101,11 @@ func create_dialog(alias: String, id: int = -1) -> MDSTypes.Dialog:
 # Sentences
 func create_sentence(
 		dialog: MDSTypes.Dialog,
-		character_id: int, emotion_id: int, text: String
+		character_id: int = 0, emotion_id: int = 0, text: String = "Hello, World!"
 	) -> MDSTypes.Sentence:
 	var sentence := MDSTypes.Sentence.new(character_id, emotion_id, text)
 	dialog.sentences.append(sentence)
 	return sentence
-
-func create_sentence_empty(dialog: MDSTypes.Dialog) -> MDSTypes.Sentence:
-	return self.create_sentence(dialog, -1, -1, "")
 
 func update_sentence(
 		sentence: MDSTypes.Sentence,
