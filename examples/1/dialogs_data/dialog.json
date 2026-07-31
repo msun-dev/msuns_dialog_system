@@ -1,0 +1,96 @@
+{
+	"name": "New Dialog Data",
+	"base_path": "res://examples/1/dialogs_data/characters",
+	"characters": [
+		{
+			"id": 0,
+			"alias": "Barney",
+			"emotions": [
+				{
+					"id": 0,
+					"alias": "happy-1",
+					"voice": "barney/voice.mp3",
+					"speech_delay": 0.01,
+					"image": "barney/2.png",
+					"font": "barney/font.ttf"
+				},
+				{
+					"id": 1,
+					"alias": "happy-2",
+					"voice": "barney/voice.mp3",
+					"speech_delay": 0.01,
+					"image": "barney/1.png",
+					"font": "barney/font.ttf"
+				}
+			]
+		},
+		{
+			"id": 1,
+			"alias": "Reimu",
+			"emotions": [
+				{
+					"id": 0,
+					"alias": "Drunk",
+					"voice": "reimu/voice.mp3",
+					"speech_delay": 0.07,
+					"image": "reimu/01.png",
+					"font": "reimu/font.ttf"
+				},
+				{
+					"id": 1,
+					"alias": "Vomit",
+					"voice": "reimu/voice.mp3",
+					"speech_delay": 0.05,
+					"image": "reimu/02.png",
+					"font": "reimu/font.ttf"
+				},
+				{
+					"id": 2,
+					"alias": "Post-vomit",
+					"voice": "reimu/voice.mp3",
+					"speech_delay": 0.015,
+					"image": "reimu/03.png",
+					"font": "reimu/font.ttf"
+				}
+			]
+		}
+	],
+	"dialogs": [
+		{
+			"id": 0,
+			"alias": "New Arrival",
+			"sentences": [
+				{
+					"character_id": 0,
+					"emotion_id": 0,
+					"text": "What's poppin' gamer"
+				},
+				{
+					"character_id": 0,
+					"emotion_id": 1,
+					"text": "How does life lifing?"
+				},
+				{
+					"character_id": 0,
+					"emotion_id": 0,
+					"text": "Is sometime sometimesing?"
+				},
+				{
+					"character_id": 1,
+					"emotion_id": 0,
+					"text": "Huh?"
+				},
+				{
+					"character_id": 1,
+					"emotion_id": 1,
+					"text": "*vomits*"
+				},
+				{
+					"character_id": 1,
+					"emotion_id": 2,
+					"text": "Bleh. Now I feel better. Anyways, what we were talking about?"
+				}
+			]
+		}
+	]
+}

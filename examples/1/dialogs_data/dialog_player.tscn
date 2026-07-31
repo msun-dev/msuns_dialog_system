@@ -1,13 +1,37 @@
-[gd_scene load_steps=2 format=3 uid="uid://pnailvq5466y"]
+[gd_scene load_steps=5 format=3 uid="uid://c6uunahvvuekw"]
 
 [ext_resource type="PackedScene" uid="uid://pilyhdutfl02" path="res://addons/mds/core/dialog_player/dialog_player.tscn" id="1_dax8o"]
+[ext_resource type="Texture2D" uid="uid://d0nif0dy8xe4e" path="res://addons/mds/examples/1/procees_texture.png" id="2_rm5s2"]
+
+[sub_resource type="Gradient" id="Gradient_rm5s2"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_bihok"]
+gradient = SubResource("Gradient_rm5s2")
 
 [node name="DialogPlayer" instance=ExtResource("1_dax8o")]
 proceed_actions = Array[StringName]([&"ui_accept"])
-audible_chars = &"aeiouy"
+audible_chars = &"eyuioa"
 
-[node name="Avatar" parent="Container" index="2"]
-offset_left = -440.0
-offset_top = 132.0
-offset_right = -312.0
-offset_bottom = 260.0
+[node name="Container" parent="SubViewportContainer/SubViewport" index="0"]
+offset_left = 256.0
+offset_top = -216.0
+offset_right = -240.0
+offset_bottom = -72.0
+
+[node name="Background" parent="SubViewportContainer/SubViewport/Container" index="0"]
+texture = SubResource("GradientTexture1D_bihok")
+
+[node name="Separator1" parent="SubViewportContainer/SubViewport/Container/MarginContainer/HBox" index="1"]
+theme_override_constants/separation = 16
+
+[node name="Text" parent="SubViewportContainer/SubViewport/Container/MarginContainer/HBox" index="2"]
+theme_override_font_sizes/normal_font_size = 24
+
+[node name="Separator2" parent="SubViewportContainer/SubViewport/Container/MarginContainer/HBox" index="3"]
+theme_override_constants/separation = 16
+
+[node name="ProceedTexture" parent="SubViewportContainer/SubViewport/Container/MarginContainer/HBox" index="4"]
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("2_rm5s2")
