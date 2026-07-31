@@ -2,3 +2,5 @@
 ./.godot
 tests/results/*
 
+# Assets
+*~
