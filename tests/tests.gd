@@ -18,45 +18,47 @@ func test_generator() -> void:
 	
 	var generator := MDSGenerator.new()
 	
+	# Data settings
+	generator.set_base_path("res://examples/1/dialogs_data/characters")
 	# Characters
 	var character: MDSTypes.Character = generator.create_character("Barney")
-	var emotion: MDSTypes.Emotion = generator.create_emotion_empty(character)
+	var emotion: MDSTypes.Emotion = generator.create_emotion(character)
 	generator.update_emotion(
 		emotion, "happy-1",
-		"res://addons/mds/examples/1/dialogs_data/characters/barney/voice.mp3", 0.01,
-		"image",
-		"res://addons/mds/examples/1/dialogs_data/characters/barney/font.ttf"
+		"barney/voice.mp3", 0.01,
+		"barney/2.png",
+		"barney/font.ttf"
 	)
 	generator.create_emotion(
 		character, "happy-2", 
-		"res://addons/mds/examples/1/dialogs_data/characters/barney/voice.mp3", 0.01,
-		"image",
-		"res://addons/mds/examples/1/dialogs_data/characters/barney/font.ttf"
+		"barney/voice.mp3", 0.01,
+		"barney/1.png",
+		"barney/font.ttf"
 	)
 	
 	character = generator.create_character("Reimu")
 	generator.create_emotion(
 		character, "Drunk",
-		"res://addons/mds/examples/1/dialogs_data/characters/reimu/voice.mp3", 0.07, 
-		"image", 
-		"res://addons/mds/examples/1/dialogs_data/characters/reimu/font.ttf"
+		"reimu/voice.mp3", 0.07, 
+		"reimu/01.png",
+		"reimu/font.ttf"
 	)
 	generator.create_emotion(
 		character, "Vomit",
-		"res://addons/mds/examples/1/dialogs_data/characters/reimu/voice.mp3", 0.05,
-		"path_image",
-		"res://addons/mds/examples/1/dialogs_data/characters/reimu/font.ttf"
+		"reimu/voice.mp3", 0.05,
+		"reimu/02.png",
+		"reimu/font.ttf"
 	)
 	generator.create_emotion(
 		character, "Post-vomit",
-		"res://addons/mds/examples/1/dialogs_data/characters/reimu/voice.mp3", 0.02,
-		"path_image",
-		"res://addons/mds/examples/1/dialogs_data/characters/reimu/font.ttf"
+		"reimu/voice.mp3", 0.015,
+		"reimu/03.png",
+		"reimu/font.ttf"
 	)
 	
 	# Dialog
 	var dialog: MDSTypes.Dialog = generator.create_dialog("New Arrival")
-	var sentence: MDSTypes.Sentence = generator.create_sentence_empty(dialog)
+	var sentence: MDSTypes.Sentence = generator.create_sentence(dialog)
 	generator.update_sentence(
 		sentence, 0, 0, "What's poppin' gamer"
 	)
@@ -73,7 +75,7 @@ func test_generator() -> void:
 		dialog, 1, 1, "*vomits*"
 	)
 	generator.create_sentence(
-		dialog, 1, 2, "Bleh. Now I feel better. Anyways, what we were talking about?"
+		dialog, 1, 2, "Bleh. Anyways, what we were talking about?"
 	)
 	
 	# Output
@@ -81,7 +83,7 @@ func test_generator() -> void:
 	var path: String = "res://addons/mds/tests/results/"
 	var name: String = "long_dialog.json"
 	generator.save_data(path, name)
-	print("Saved file at: ", path, " as ", name)
+	generator.save_data("res://examples/1/dialogs_data/", "dialog.json")
 	
 func test_parser() -> void:
 	var parser := MDSParser.new()
