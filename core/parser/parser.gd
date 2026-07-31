@@ -30,8 +30,11 @@ func parse_data(filepath: String) -> MDSTypes.MDSData:
 		push_warning("MDSParser: Got an empty dictionary after parsing the string!")
 		return MDSTypes.MDSData.new()
 	
-	var data := MDSTypes.MDSData.new()
-	data.set_name(get_data(data_dict, "name", ""))
+	# Data
+	generator.set_name(get_data(data_dict, "name", ""))
+	generator.set_base_path(get_data(data_dict, "base_path", ""))
+	
+	# Characters
 	var characters: Array = get_data(data_dict, "characters", [])
 	for character in characters:
 		var char_data: MDSTypes.Character = generator.create_character(
@@ -51,6 +54,7 @@ func parse_data(filepath: String) -> MDSTypes.MDSData:
 		#for emotion
 	#for character
 	
+	# Dialogs
 	var dialogs: Array = get_data(data_dict, "dialogs", [])
 	for dialog in dialogs:
 		var dialog_data: MDSTypes.Dialog = generator.create_dialog(

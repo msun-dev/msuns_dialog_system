@@ -25,6 +25,14 @@ func save_data(path: String = "", name: String = "new_dialog.json", prettify: bo
 	var file: FileAccess = FileAccess.open(fullpath, FileAccess.WRITE)
 	var string_mdsdata: String = JSON.stringify(mdsdata.to_dict(), "\t" if prettify else "", false, false)
 	file.store_string(string_mdsdata)
+	print("Saved file at: ", path, " as ", name)
+
+# MDSData
+func set_name(name: String) -> void:
+	mdsdata.set_name(name)
+
+func set_base_path(path: String) -> void:
+	mdsdata.set_base_path(path)
 
 # Characters
 func create_character(alias: String, id: int = -1) -> MDSTypes.Character:

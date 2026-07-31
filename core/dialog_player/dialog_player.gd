@@ -83,52 +83,52 @@ func load_mds_data(data: MDSTypes.MDSData) -> void:
 	self.load_characters()
 
 func load_characters() -> void:
-	# TODO: [c] Preload all characters in dialog file
-	# TODO: [e] Refractor this shit
-	for c in mds_data.characters:
-		for e in c.emotions:
+	for character in mds_data.characters:
+		for emotion in character.emotions:
 			# Avatar
-			var i: Image = Image.load_from_file(e.image)
-			if (!i):
+			var image: Image = Image.load_from_file(
+				mds_data.get_path_to_resource(emotion.image)
+			)
+			if (!image):
 				push_error(
-					"Couldn't load avatar image for emotion ", e.alias,
-					", character ", c.alias,
+					"Couldn't load avatar image for emotion ", emotion.alias,
+					", character ", character.alias,
 					"! Setting empty value"
 				)
-				e.image_data = null
+				emotion.image_data = null
 			
-			var it: ImageTexture = ImageTexture.create_from_image(i)
-			if (!it):
+			var image_texture: ImageTexture = ImageTexture.create_from_image(image)
+			if (!image_texture):
 				push_error(
-					"Couldn't create ImageText for emotion ", e.alias,
-					", character ", c.alias,
+					"Couldn't create ImageText for emotion ", emotion.alias,
+					", character ", character.alias,
 					"!"
 				)
-				it = null
-			e.image_data = it
+				image_texture = null
+			emotion.image_data = image_texture
 			# Voice
-			var v: AudioStream = null
-			var sample_path = e.voice
+			var voice: AudioStream = null
+			var sample_path = mds_data.get_path_to_resource(emotion.voice)
 			match sample_path.get_extension():
 				"wav":
-					v = AudioStreamWAV.load_from_file(sample_path)
+					voice = AudioStreamWAV.load_from_file(sample_path)
 				"mp3":
-					v = AudioStreamMP3.load_from_file(sample_path)
+					voice = AudioStreamMP3.load_from_file(sample_path)
 				"ogg":
-					v = AudioStreamOggVorbis.load_from_file(sample_path)
+					voice = AudioStreamOggVorbis.load_from_file(sample_path)
 				_:
 					printerr("No way this extension is here! (%s)" % [sample_path])
 				#stream = load(sample_path)
-			e.voice_data = v
+			emotion.voice_data = voice
 			# Font
-			var f: FontFile = null
-			f = load(e.font)
-			if (!f):
+			var font: FontFile = null
+			font = load(mds_data.get_path_to_resource(emotion.font))
+			if (!font):
 				push_error(
-					"Couldn't load font file for character ", c.alias,
-					", emotion ", e.alias, "!"
+					"Couldn't load font file for character ", character.alias,
+					", emotion ", emotion.alias, "!"
 				)
-			e.font_data = f
+			emotion.font_data = font
 		# for e in c.emotions
 	# for c in cs
 

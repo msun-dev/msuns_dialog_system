@@ -3,12 +3,14 @@ class_name MDSTypes
 # TODO: [e] Bbcode support
 
 class MDSData:
-	var   name      : String
-	var   characters: Array[Character]
-	var   dialogs   : Array[Dialog]
+	var name      : String
+	var base_path : String
+	var characters: Array[Character]
+	var dialogs   : Array[Dialog]
 	
 	func _init() -> void:
 		self.name       = ""
+		self.base_path  = "" # for resources
 		self.characters = []
 		self.dialogs    = []
 	
@@ -18,6 +20,13 @@ class MDSData:
 	
 	func get_name() -> String:
 		return self.name
+	
+	# Base path
+	func set_base_path(base_path: String) -> void:
+		self.base_path = base_path
+	
+	func get_path_to_resource(path: String) -> String:
+		return self.base_path + ("/" if !self.base_path.ends_with("/") else "") + path
 	
 	# Characters	
 	func get_character_by_id(id: int) -> Character: # TODO: [t]
@@ -63,6 +72,7 @@ class MDSData:
 		for dialog in self.dialogs: dialogs.append(dialog.to_dict())
 		var dictionary: Dictionary = {
 			"name"      : self.name,
+			"base_path" : self.base_path,
 			"characters": characters,
 			"dialogs"   : dialogs
 		}
