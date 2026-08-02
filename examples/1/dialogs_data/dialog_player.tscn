@@ -13,25 +13,31 @@ gradient = SubResource("Gradient_rm5s2")
 proceed_actions = Array[StringName]([&"ui_accept"])
 audible_chars = &"eyuioa"
 
+[node name="SubViewportContainer" parent="." index="0"]
+modulate = Color(1, 1, 1, 0)
+
 [node name="Container" parent="SubViewportContainer/SubViewport" index="0"]
-offset_left = 256.0
-offset_top = -216.0
-offset_right = -240.0
-offset_bottom = -72.0
+offset_left = 16.0
+offset_top = -166.0
+offset_right = -14.0
+offset_bottom = -16.0
+pivot_offset = Vector2(448, 48)
+size_flags_vertical = 8
 
 [node name="Background" parent="SubViewportContainer/SubViewport/Container" index="0"]
 texture = SubResource("GradientTexture1D_bihok")
 
-[node name="Separator1" parent="SubViewportContainer/SubViewport/Container/MarginContainer/HBox" index="1"]
-theme_override_constants/separation = 16
+[node name="TextMargin" parent="SubViewportContainer/SubViewport/Container/ContentsMargin/Contents" index="2"]
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
 
-[node name="Text" parent="SubViewportContainer/SubViewport/Container/MarginContainer/HBox" index="2"]
-theme_override_font_sizes/normal_font_size = 24
+[node name="Text" parent="SubViewportContainer/SubViewport/Container/ContentsMargin/Contents/TextMargin" index="0"]
+clip_children = 2
+clip_contents = false
+theme_override_font_sizes/normal_font_size = 32
 
-[node name="Separator2" parent="SubViewportContainer/SubViewport/Container/MarginContainer/HBox" index="3"]
-theme_override_constants/separation = 16
-
-[node name="ProceedTexture" parent="SubViewportContainer/SubViewport/Container/MarginContainer/HBox" index="4"]
-size_flags_horizontal = 4
-size_flags_vertical = 4
+[node name="ProceedTexture" parent="SubViewportContainer/SubViewport/Container/ContentsMargin/Contents" index="4"]
+size_flags_vertical = 8
 texture = ExtResource("2_rm5s2")

@@ -1,6 +1,6 @@
 {
 	"name": "New Dialog Data",
-	"base_path": "res://examples/1/dialogs_data/characters",
+	"base_path": "res://addons/mds/examples/1/dialogs_data/characters",
 	"characters": [
 		{
 			"id": 0,
@@ -88,9 +88,11 @@
 				{
 					"character_id": 1,
 					"emotion_id": 2,
-					"text": "Bleh. Now I feel better. Anyways, what we were talking about?"
+					"text": "Bleh. Anyways, what we were talking about?"
 				}
 			]
 		}
-	]
+	],
+	"animate_player": false,
+	"animate_text": false
 }
