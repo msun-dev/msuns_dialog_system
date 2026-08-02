@@ -36,6 +36,10 @@ var cur_dialog_id: int = -1
 var cur_sentence: MDSTypes.Sentence = null
 var cur_sentence_index: int = -1
 
+var animate_player: bool = true
+var animate_text: bool = true
+
+
 func _ready() -> void:
 	if (self.background.get_texture().is_class("PlaceholderTexture2D")):
 		self.background.set_texture(null)
@@ -67,6 +71,11 @@ func _process(delta: float) -> void:
 			pass
 	
 func _process_text() -> void:
+	if (!self.animate_text):
+		self.textwindow.set_visible_ratio(1)
+		self.proceed_texture.set_modulate(Color(1, 1, 1, 1.0))
+		self.state = self.States.WAITING
+		return
 	if (!self.cooldown.is_stopped()): 
 		return
 	self.textwindow.visible_characters += 1
@@ -84,6 +93,8 @@ func _process_text() -> void:
 
 func load_mds_data(data: MDSTypes.MDSData) -> void:
 	self.mds_data = data
+	self.animate_player = self.mds_data.animate_player
+	self.animate_text = self.mds_data.animate_text
 	self.load_characters()
 
 func load_characters() -> void:
@@ -154,9 +165,11 @@ func set_sentence(sentence_index: int) -> void:
 	
 	# TODO: [?] Ifs
 	if (cur_emotion.image_data):
-		self.avatar.set_texture(cur_emotion.image_data)
+		self.avatar.set_texture(cur_emotion.image_data if not null else null)
 	if (cur_emotion.font_data):
-		self.textwindow.push_font(cur_emotion.font_data)
+		# NB: I highly dislike how it is done in godot. Why can't I change font used in text
+		# using its own method instead of this shit I used below?
+		self.textwindow.add_theme_font_override("normal_font", cur_emotion.font_data)
 	self.textwindow.set_text(self.cur_sentence.get_text())
 	self.textwindow.set_visible_characters(0)
 	if (cur_emotion.voice_data):
@@ -183,6 +196,9 @@ func set_dialog_by_id(id: int) -> void:
 		
 func play_dialog() -> void:
 	self.show()
+	if (!self.animate_player):
+		self.container.set_modulate(Color.WHITE)
+		return
 	self.container.set_visible(true)
 	self.animations.play("appear")
 	await self.animations.animation_finished
@@ -190,6 +206,9 @@ func play_dialog() -> void:
 
 func stop_dialog() -> void:
 	self.state == States.READY
+	if (!self.animate_player):
+		self.hide()
+		return
 	self.animations.play("disappear")
 	await self.animations.animation_finished
 	self.hide()

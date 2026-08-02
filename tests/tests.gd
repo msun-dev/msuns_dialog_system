@@ -19,7 +19,9 @@ func test_generator() -> void:
 	var generator := MDSGenerator.new()
 	
 	# Data settings
-	generator.set_base_path("res://examples/1/dialogs_data/characters")
+	generator.set_base_path("res://addons/mds/examples/1/dialogs_data/characters")
+	generator.set_appear_animation(false)
+	generator.set_text_animation(false)
 	# Characters
 	var character: MDSTypes.Character = generator.create_character("Barney")
 	var emotion: MDSTypes.Emotion = generator.create_emotion(character)

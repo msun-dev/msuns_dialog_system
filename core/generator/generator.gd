@@ -34,6 +34,18 @@ func set_name(name: String) -> void:
 func set_base_path(path: String) -> void:
 	mdsdata.set_base_path(path)
 
+func set_appear_animation(val: bool) -> void:
+	mdsdata.animate_player = val
+
+func set_text_animation(val: bool) -> void:
+	mdsdata.animate_text = val
+
+func toggle_appear() -> void:
+	mdsdata.aniamte_player = !mdsdata.aniamte_player
+
+func toggle_text() -> void:
+	mdsdata.animate_text = !mdsdata.animate_text
+
 # Characters
 func create_character(
 		alias: String = "New Character", id: int = -1

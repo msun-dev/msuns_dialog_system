@@ -7,12 +7,17 @@ class MDSData:
 	var base_path : String
 	var characters: Array[Character]
 	var dialogs   : Array[Dialog]
+	# 
+	var animate_player: bool
+	var animate_text  : bool
 	
 	func _init() -> void:
 		self.name       = ""
 		self.base_path  = "" # for resources
 		self.characters = []
 		self.dialogs    = []
+		self.animate_player = true
+		self.animate_text   = true
 	
 	# Filename	
 	func set_name(name: String) -> void:
@@ -74,7 +79,9 @@ class MDSData:
 			"name"      : self.name,
 			"base_path" : self.base_path,
 			"characters": characters,
-			"dialogs"   : dialogs
+			"dialogs"   : dialogs,
+			"animate_player": self.animate_player,
+			"animate_text"  : self.animate_text
 		}
 		return dictionary
 
@@ -149,11 +156,11 @@ class Emotion:
 		update(alias, voice, speech_delay, image, font)
 
 	func update(
-			alias: String,
-			voice: String,
-			speech_delay: float,
-			image: String,
-			font: String
+			alias       : String = self.alias,
+			voice       : String = self.voice,
+			speech_delay: float  = self.speech_delay,
+			image       : String = self.image,
+			font        : String = self.font
 		) -> void:
 		self.alias = alias
 		self.voice = voice

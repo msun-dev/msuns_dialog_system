@@ -33,6 +33,8 @@ func parse_data(filepath: String) -> MDSTypes.MDSData:
 	# Data
 	generator.set_name(get_data(data_dict, "name", ""))
 	generator.set_base_path(get_data(data_dict, "base_path", ""))
+	generator.set_appear_animation(get_data(data_dict, "animate_player", true))
+	generator.set_text_animation(get_data(data_dict, "animate_text", true))
 	
 	# Characters
 	var characters: Array = get_data(data_dict, "characters", [])

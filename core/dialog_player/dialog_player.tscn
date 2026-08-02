@@ -221,6 +221,11 @@ cache/0/48/0/descent = 0.0
 cache/0/48/0/underline_position = 0.0
 cache/0/48/0/underline_thickness = 0.0
 cache/0/48/0/scale = 1.0
+cache/0/32/0/ascent = 0.0
+cache/0/32/0/descent = 0.0
+cache/0/32/0/underline_position = 0.0
+cache/0/32/0/underline_thickness = 0.0
+cache/0/32/0/scale = 1.0
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_i1rgi"]
 
@@ -268,10 +273,10 @@ _data = {
 script = ExtResource("1_eghhe")
 container = NodePath("SubViewportContainer")
 background = NodePath("SubViewportContainer/SubViewport/Container/Background")
-proceed_texture = NodePath("SubViewportContainer/SubViewport/Container/MarginContainer/HBox/ProceedTexture")
+proceed_texture = NodePath("SubViewportContainer/SubViewport/Container/ContentsMargin/Contents/ProceedTexture")
 animations = NodePath("Animations")
-textwindow = NodePath("SubViewportContainer/SubViewport/Container/MarginContainer/HBox/Text")
-avatar = NodePath("SubViewportContainer/SubViewport/Container/MarginContainer/HBox/Avatar")
+textwindow = NodePath("SubViewportContainer/SubViewport/Container/ContentsMargin/Contents/TextMargin/Text")
+avatar = NodePath("SubViewportContainer/SubViewport/Container/ContentsMargin/Contents/Avatar")
 cooldown = NodePath("SpeechSpeed")
 audio_player = NodePath("SpeechPlayer")
 
@@ -286,7 +291,7 @@ stretch = true
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
 transparent_bg = true
 handle_input_locally = false
-size = Vector2i(1152, 648)
+size = Vector2i(750, 750)
 render_target_update_mode = 4
 
 [node name="Container" type="Control" parent="SubViewportContainer/SubViewport"]
@@ -312,7 +317,7 @@ grow_vertical = 2
 texture = SubResource("PlaceholderTexture2D_eghhe")
 metadata/_edit_use_anchors_ = true
 
-[node name="MarginContainer" type="MarginContainer" parent="SubViewportContainer/SubViewport/Container"]
+[node name="ContentsMargin" type="MarginContainer" parent="SubViewportContainer/SubViewport/Container"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -324,19 +329,23 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="HBox" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Container/MarginContainer"]
+[node name="Contents" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Container/ContentsMargin"]
 layout_mode = 2
 
-[node name="Avatar" type="TextureRect" parent="SubViewportContainer/SubViewport/Container/MarginContainer/HBox"]
+[node name="Avatar" type="TextureRect" parent="SubViewportContainer/SubViewport/Container/ContentsMargin/Contents"]
 layout_mode = 2
 texture = SubResource("PlaceholderTexture2D_dea8t")
 stretch_mode = 3
 
-[node name="Separator1" type="VSeparator" parent="SubViewportContainer/SubViewport/Container/MarginContainer/HBox"]
+[node name="Separator1" type="VSeparator" parent="SubViewportContainer/SubViewport/Container/ContentsMargin/Contents"]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 
-[node name="Text" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Container/MarginContainer/HBox"]
+[node name="TextMargin" type="MarginContainer" parent="SubViewportContainer/SubViewport/Container/ContentsMargin/Contents"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Text" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Container/ContentsMargin/Contents/TextMargin"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_fonts/normal_font = SubResource("FontFile_eghhe")
@@ -345,11 +354,11 @@ text = "pariatur adipisci et nihil odit dolores in dolorem veniam sapiente qui a
 scroll_active = false
 autowrap_mode = 2
 
-[node name="Separator2" type="VSeparator" parent="SubViewportContainer/SubViewport/Container/MarginContainer/HBox"]
+[node name="Separator2" type="VSeparator" parent="SubViewportContainer/SubViewport/Container/ContentsMargin/Contents"]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 
-[node name="ProceedTexture" type="TextureRect" parent="SubViewportContainer/SubViewport/Container/MarginContainer/HBox"]
+[node name="ProceedTexture" type="TextureRect" parent="SubViewportContainer/SubViewport/Container/ContentsMargin/Contents"]
 layout_mode = 2
 texture = SubResource("PlaceholderTexture2D_i1rgi")
 metadata/_edit_use_anchors_ = true
