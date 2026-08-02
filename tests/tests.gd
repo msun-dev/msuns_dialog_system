@@ -85,7 +85,7 @@ func test_generator() -> void:
 	var path: String = "res://addons/mds/tests/results/"
 	var name: String = "long_dialog.json"
 	generator.save_data(path, name)
-	generator.save_data("res://examples/1/dialogs_data/", "dialog.json")
+	generator.save_data("res://addons/mds/examples/1/dialogs_data/", "dialog.json")
 	
 func test_parser() -> void:
 	var parser := MDSParser.new()

@@ -99,7 +99,8 @@ func update_emotion(
 
 # Dialogs
 func create_dialog(
-		alias: String = "New Dialog", id: int = -1
+		alias: String = "New Dialog",
+		id   : int    = -1,
 	) -> MDSTypes.Dialog:
 	if (id == -1):
 		id = 0

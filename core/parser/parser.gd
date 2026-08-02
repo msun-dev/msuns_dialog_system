@@ -14,7 +14,7 @@ func get_data(from: Dictionary, key: String, default: Variant) -> Variant:
 	var data = from.get(key, default)
 	if (data == default):
 		push_error("Got default value. Something may be wrong!")
-		print("Error: key: ", key, ", dict: ", from)
+		print("Error: key: ", key, ", data: ", data)
 	return data
 
 func parse_data(filepath: String) -> MDSTypes.MDSData:

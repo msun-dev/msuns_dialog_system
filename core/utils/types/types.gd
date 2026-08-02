@@ -93,12 +93,17 @@ class Character:
 	var alias   : String
 	var emotions: Array[Emotion]
 	
-	func _init(id: int, alias: String = "") -> void:
-		self.id       = id;
+	func _init(
+			id: int,
+			alias: String = "",
+		) -> void:
+		self.id       = id
 		self.emotions = []
 		self.update(alias)
-	
-	func update(alias: String) -> void:
+		
+	func update(
+			alias: String = self.alias,
+		) -> void:
 		self.alias = alias
 	
 	func get_emotion_by_id(id: int) -> Emotion:
@@ -184,7 +189,10 @@ class Dialog:
 	var alias	 : String
 	var sentences: Array[Sentence]
 	
-	func _init(id: int, alias: String = "") -> void:
+	func _init(
+			id: int, 
+			alias: String = "",
+		) -> void:
 		self.id		  = id
 		self.alias	  = alias
 		self.sentences = []
@@ -224,7 +232,11 @@ class Sentence:
 		) -> void:
 		update(character_id, emotion_id, text)
 	
-	func update(character_id: int, emotion_id: int, text: String) -> void:
+	func update(
+			character_id: int    = self.character_id,
+			emotion_id  : int    = self.emotion_id,
+			text        : String = self.text
+		) -> void:
 		self.character_id = character_id
 		self.emotion_id   = emotion_id
 		self.text         = text
