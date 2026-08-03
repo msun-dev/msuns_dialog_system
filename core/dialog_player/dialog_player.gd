@@ -35,6 +35,8 @@ var cur_dialog: MDSTypes.Dialog = null
 var cur_dialog_id: int = -1
 var cur_sentence: MDSTypes.Sentence = null
 var cur_sentence_index: int = -1
+var cur_char_id   : int = -1
+var cur_emotion_id: int = -1
 
 var animate_player: bool = true
 var animate_text: bool = true
@@ -69,20 +71,19 @@ func _process(delta: float) -> void:
 			_process_text()	
 		self.States.PAUSED:
 			pass
-	
+
+
 func _process_text() -> void:
 	if (!self.animate_text):
 		self.textwindow.set_visible_ratio(1)
-		self.proceed_texture.set_modulate(Color(1, 1, 1, 1.0))
-		self.state = self.States.WAITING
+		_sentence_shown_proc()
 		return
 	if (!self.cooldown.is_stopped()): 
 		return
 	self.textwindow.visible_characters += 1
 	self.cooldown.start()
 	if (self.textwindow.visible_characters == self.cur_sentence.get_text().length()):
-		self.proceed_texture.set_modulate(Color(1, 1, 1, 1.0))
-		self.state = self.States.WAITING
+		_sentence_shown_proc()
 	if self.audible_chars.is_empty():
 		audio_player.play()
 	else:
@@ -91,13 +92,12 @@ func _process_text() -> void:
 			].to_lower() in audible_chars:
 			audio_player.play()
 
-func load_mds_data(data: MDSTypes.MDSData) -> void:
-	self.mds_data = data
-	self.animate_player = self.mds_data.animate_player
-	self.animate_text = self.mds_data.animate_text
-	self.load_characters()
+func _sentence_shown_proc() -> void:
+	self.proceed_texture.set_modulate(Color(1, 1, 1, 1.0))
+	self.state = self.States.WAITING
+	manager_signalbus.sentence_shown.emit(self.cur_sentence_index)
 
-func load_characters() -> void:
+func _load_characters() -> void:
 	for character in mds_data.characters:
 		for emotion in character.emotions:
 			# Avatar
@@ -147,23 +147,17 @@ func load_characters() -> void:
 		# for e in c.emotions
 	# for c in cs
 
-func set_sentence(sentence_index: int) -> void:
-	var next_sentence: MDSTypes.Sentence = cur_dialog.sentences.get(cur_sentence_index)
-	if (!next_sentence):
-		self.stop_dialog()
-		self.state = self.States.READY
-		# TODO: [c] throw dialog stopped to manager
-		return
-	
-	self.cur_sentence = next_sentence
-	self.state = self.States.PLAYING
-			
-	var cur_char_id: int = cur_sentence.character_id
+func _change_character(sentence: MDSTypes.Sentence) -> void:
+	if (cur_char_id != cur_sentence.character_id):
+		manager_signalbus.emotion_changed.emit(cur_sentence.character_id)
+	cur_char_id = cur_sentence.character_id
 	var cur_char: MDSTypes.Character = mds_data.get_character_by_id(cur_char_id)
-	var cur_emotion_id: int = cur_sentence.emotion_id
+	if (cur_emotion_id != cur_sentence.emotion_id):
+		manager_signalbus.emotion_changed.emit(cur_char_id, cur_sentence.emotion_id)
+	cur_emotion_id = cur_sentence.emotion_id
 	var cur_emotion: MDSTypes.Emotion = cur_char.get_emotion_by_id(cur_emotion_id)
 	
-	# TODO: [?] Ifs
+	# TODO: [?g] Ifs
 	if (cur_emotion.image_data):
 		self.avatar.set_texture(cur_emotion.image_data if not null else null)
 	if (cur_emotion.font_data):
@@ -174,19 +168,36 @@ func set_sentence(sentence_index: int) -> void:
 	self.textwindow.set_visible_characters(0)
 	if (cur_emotion.voice_data):
 		self.audio_player.set_stream(cur_emotion.voice_data)
-	self.cooldown.set_wait_time(cur_emotion.speech_delay)	
+	self.cooldown.set_wait_time(cur_emotion.speech_delay)
+
+func load_mds_data(data: MDSTypes.MDSData) -> void:
+	self.mds_data = data
+	self.animate_player = self.mds_data.animate_player
+	self.animate_text = self.mds_data.animate_text
+	self._load_characters()
+
+func set_sentence(sentence_index: int) -> void:
+	var next_sentence: MDSTypes.Sentence = cur_dialog.sentences.get(cur_sentence_index)
+	if (!next_sentence):
+		self.stop_dialog()
+		self.state = self.States.READY
+		return
 	
+	self.cur_sentence = next_sentence
+	self._change_character(self.cur_sentence)
+
+	self.state = self.States.PLAYING
+	manager_signalbus.sentence_new.emit(self.cur_sentence_index)
+
 func set_next_sentence() -> void:
 	self.cur_sentence_index += 1
 	self.set_sentence(self.cur_sentence_index)
 
 # Flow controls
-func clear() -> void: 
-	# TODO: [e]
+func clear() -> void: # TODO: [e]
 	pass
 	
-func set_dialog_by_id(id: int) -> void:
-	# TODO: [b] Error checks
+func set_dialog_by_id(id: int) -> void: # TODO: [b] Error checks
 	var d: MDSTypes.Dialog = mds_data.get_dialog_by_id(id)
 	if (d):
 		cur_dialog_id = d.id
@@ -195,6 +206,7 @@ func set_dialog_by_id(id: int) -> void:
 		set_sentence(cur_sentence_index)
 		
 func play_dialog() -> void:
+	manager_signalbus.dialog_started.emit(self.cur_dialog_id)
 	self.show()
 	if (!self.animate_player):
 		self.container.set_modulate(Color.WHITE)
@@ -203,8 +215,10 @@ func play_dialog() -> void:
 	self.animations.play("appear")
 	await self.animations.animation_finished
 	self.state = States.PLAYING
+	manager_signalbus.sentence_new.emit(self.cur_sentence_index)
 
 func stop_dialog() -> void:
+	manager_signalbus.dialog_ended.emit(self.cur_dialog_id)
 	self.state == States.READY
 	if (!self.animate_player):
 		self.hide()
